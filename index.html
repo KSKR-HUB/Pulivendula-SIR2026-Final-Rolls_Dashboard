@@ -1074,6 +1074,7 @@
           <th class="py-2.5 px-2.5 text-right font-bold text-[#1f6243]">${prefix} Total</th>
           <th class="py-2.5 px-2.5 text-right font-bold text-[#1c2420]">Booth Total</th>
           <th class="py-2.5 px-2.5 text-right font-bold text-[#216b49]">Active</th>
+          <th class="py-2.5 px-2.5 text-right font-bold text-[#b85842]">Deleted</th>
         </tr>`;
 
         tbody.innerHTML = pageItems.map(p => {
@@ -1093,6 +1094,7 @@
             <td class="py-2 px-2.5 text-right font-bold text-[#1f6243]" data-row-grptotal="${p.partNo}">${fmt(grpTotal)}</td>
             <td class="py-2 px-2.5 text-right font-bold text-[#1c2420]" data-row-total="${p.partNo}">${fmt(c.total)}</td>
             <td class="py-2 px-2.5 text-right font-bold text-[#216b49]" data-row-active="${p.partNo}">${fmt(c.active)}</td>
+            <td class="py-2 px-2.5 text-right font-bold text-[#b85842]" data-row-deltotal="${p.partNo}">${fmt(c.delTotal)}</td>
           </tr>`;
         }).join('');
       } else {
