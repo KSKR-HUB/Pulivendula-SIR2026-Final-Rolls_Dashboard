@@ -1073,8 +1073,7 @@
           ${AGE_SHORT.map(a => `<th class="py-2.5 px-2 text-right font-semibold">${prefix} ${a}</th>`).join('')}
           <th class="py-2.5 px-2.5 text-right font-bold text-[#1f6243]">${prefix} Total</th>
           <th class="py-2.5 px-2.5 text-right font-bold text-[#b85842]">Deleted</th>
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#216b49]">Active</th>
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#1c2420]">Booth Total</th>
+          <th class="py-2.5 px-2.5 text-right font-bold text-[#1c2420]" title="Active eligible voters (excluding deleted)">Booth Total</th>
         </tr>`;
 
         tbody.innerHTML = pageItems.map(p => {
@@ -1093,8 +1092,7 @@
             }).join('')}
             <td class="py-2 px-2.5 text-right font-bold text-[#1f6243]" data-row-grptotal="${p.partNo}">${fmt(grpTotal)}</td>
             <td class="py-2 px-2.5 text-right font-bold text-[#b85842]" data-row-deltotal="${p.partNo}">${fmt(c.delTotal)}</td>
-            <td class="py-2 px-2.5 text-right font-bold text-[#216b49]" data-row-active="${p.partNo}">${fmt(c.active)}</td>
-            <td class="py-2 px-2.5 text-right font-bold text-[#1c2420]" data-row-total="${p.partNo}">${fmt(c.total)}</td>
+            <td class="py-2 px-2.5 text-right font-bold text-[#1c2420]" data-row-active="${p.partNo}">${fmt(c.active)}</td>
           </tr>`;
         }).join('');
       } else {
@@ -1105,8 +1103,7 @@
           <th class="py-2.5 px-2 text-right font-semibold text-[#a87c2a]">Del ⚧</th>
           ${AGE_SHORT.slice(0, 5).map(a => `<th class="py-2.5 px-2 text-right font-semibold text-[#b85842]">Del ${a}</th>`).join('')}
           <th class="py-2.5 px-2.5 text-right font-bold text-[#b85842]">Deleted</th>
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#216b49]">Active</th>
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#1c2420]">Booth Total</th>
+          <th class="py-2.5 px-2.5 text-right font-bold text-[#1c2420]" title="Active eligible voters (excluding deleted)">Booth Total</th>
           <th class="py-2.5 px-2 text-center font-semibold">Check</th>
         </tr>`;
 
@@ -1132,8 +1129,7 @@
               </td>`;
             }).join('')}
             <td class="py-2 px-2.5 text-right font-bold text-[#b85842]" data-row-deltotal="${p.partNo}">${fmt(c.delTotal)}</td>
-            <td class="py-2 px-2.5 text-right font-bold text-[#216b49]" data-row-active="${p.partNo}">${fmt(c.active)}</td>
-            <td class="py-2 px-2.5 text-right font-bold text-[#1c2420]" data-row-total="${p.partNo}">${fmt(c.total)}</td>
+            <td class="py-2 px-2.5 text-right font-bold text-[#1c2420]" data-row-active="${p.partNo}">${fmt(c.active)}</td>
             <td class="py-2 px-2 text-center" data-row-check="${p.partNo}">
               ${ok ? '<span class="text-[#1f6243] font-bold" title="Deleted Gender Sum == Deleted Age Sum">✓</span>'
                    : '<span class="text-[#b87b22] font-bold" title="Deleted Gender Sum differs from Deleted Age Sum">!</span>'}
