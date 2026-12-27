@@ -410,11 +410,17 @@
         </div>
 
         <!-- Pagination -->
-        <div class="flex items-center justify-between pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <span id="stationPageInfo" class="text-xs text-[#475569]">Page 1 of 14</span>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btnStationFirst" type="button" title="First page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">«</button>
             <button id="btnStationPrev" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Previous</button>
+            <label class="inline-flex items-center gap-1.5 text-xs text-[#475569] pl-1">
+              <span>Jump:</span>
+              <select id="stationPageSelect" aria-label="Jump to polling booths page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer"></select>
+            </label>
             <button id="btnStationNext" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Next</button>
+            <button id="btnStationLast" type="button" title="Last page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">»</button>
           </div>
         </div>
       </div>
@@ -471,11 +477,17 @@
           </table>
         </div>
 
-        <div class="flex items-center justify-between pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <span id="editorPageInfo" class="text-xs text-[#475569]">Page 1 of 17</span>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btnEditorFirst" type="button" title="First page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">«</button>
             <button id="btnEditorPrev" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Previous</button>
+            <label class="inline-flex items-center gap-1.5 text-xs text-[#475569] pl-1">
+              <span>Jump:</span>
+              <select id="editorPageSelect" aria-label="Jump to live editor page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer"></select>
+            </label>
             <button id="btnEditorNext" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Next</button>
+            <button id="btnEditorLast" type="button" title="Last page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">»</button>
           </div>
         </div>
       </div>
@@ -984,8 +996,24 @@
 
       document.getElementById('stationResultCount').textContent = `Showing ${filtered.length} of ${state.parts.length} polling booths / stations`;
       document.getElementById('stationPageInfo').textContent = `Page ${state.stationPage} of ${totalPages}`;
+      document.getElementById('btnStationFirst').disabled = state.stationPage <= 1;
       document.getElementById('btnStationPrev').disabled = state.stationPage <= 1;
       document.getElementById('btnStationNext').disabled = state.stationPage >= totalPages;
+      document.getElementById('btnStationLast').disabled = state.stationPage >= totalPages;
+      const stSel = document.getElementById('stationPageSelect');
+      if (stSel) {
+        stSel.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+          const pNum = i + 1;
+          const sIdx = i * state.stationPageSize;
+          const eIdx = Math.min(filtered.length - 1, sIdx + state.stationPageSize - 1);
+          const rangeLbl = filtered.length
+            ? (state.stationSort === 'partAsc'
+                ? `Booths #${filtered[sIdx].part.partNo}–#${filtered[eIdx].part.partNo}`
+                : `Rows ${sIdx + 1}–${eIdx + 1}`)
+            : '';
+          return `<option value="${pNum}" ${pNum === state.stationPage ? 'selected' : ''}>Page ${pNum}${rangeLbl ? ' (' + rangeLbl + ')' : ''}</option>`;
+        }).join('');
+      }
 
       const tbody = document.getElementById('stationsTableBody');
       if (pageItems.length === 0) {
@@ -1088,8 +1116,20 @@
       const pageItems = filtered.slice(start, start + state.editorPageSize);
 
       document.getElementById('editorPageInfo').textContent = `Page ${state.editorPage} of ${totalPages} (${filtered.length} booths / parts)`;
+      document.getElementById('btnEditorFirst').disabled = state.editorPage <= 1;
       document.getElementById('btnEditorPrev').disabled = state.editorPage <= 1;
       document.getElementById('btnEditorNext').disabled = state.editorPage >= totalPages;
+      document.getElementById('btnEditorLast').disabled = state.editorPage >= totalPages;
+      const edSel = document.getElementById('editorPageSelect');
+      if (edSel) {
+        edSel.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+          const pNum = i + 1;
+          const sIdx = i * state.editorPageSize;
+          const eIdx = Math.min(filtered.length - 1, sIdx + state.editorPageSize - 1);
+          const rangeLbl = filtered.length ? `Booths #${filtered[sIdx].partNo}–#${filtered[eIdx].partNo}` : '';
+          return `<option value="${pNum}" ${pNum === state.editorPage ? 'selected' : ''}>Page ${pNum}${rangeLbl ? ' (' + rangeLbl + ')' : ''}</option>`;
+        }).join('');
+      }
 
       const thead = document.getElementById('editorTableHead');
       const tbody = document.getElementById('editorTableBody');
@@ -1420,11 +1460,24 @@
         state.stationPage = 1;
         renderStations(computeAggregates());
       });
+      document.getElementById('btnStationFirst').addEventListener('click', () => {
+        state.stationPage = 1;
+        renderStations(computeAggregates());
+      });
       document.getElementById('btnStationPrev').addEventListener('click', () => {
         if (state.stationPage > 1) { state.stationPage--; renderStations(computeAggregates()); }
       });
       document.getElementById('btnStationNext').addEventListener('click', () => {
         state.stationPage++;
+        renderStations(computeAggregates());
+      });
+      document.getElementById('btnStationLast').addEventListener('click', () => {
+        const agg = computeAggregates();
+        state.stationPage = Math.max(1, Math.ceil(getFilteredStations(agg).length / state.stationPageSize));
+        renderStations(agg);
+      });
+      document.getElementById('stationPageSelect').addEventListener('change', e => {
+        state.stationPage = Math.max(1, parseInt(e.target.value, 10) || 1);
         renderStations(computeAggregates());
       });
 
@@ -1456,11 +1509,25 @@
         state.editorGroup = e.target.value;
         renderEditor();
       });
+      document.getElementById('btnEditorFirst').addEventListener('click', () => {
+        state.editorPage = 1;
+        renderEditor();
+      });
       document.getElementById('btnEditorPrev').addEventListener('click', () => {
         if (state.editorPage > 1) { state.editorPage--; renderEditor(); }
       });
       document.getElementById('btnEditorNext').addEventListener('click', () => {
         state.editorPage++;
+        renderEditor();
+      });
+      document.getElementById('btnEditorLast').addEventListener('click', () => {
+        const q = state.editorSearch.trim().toLowerCase();
+        const cnt = state.parts.filter(p => !q || (`part booth ${p.partNo} ${p.label}`).toLowerCase().includes(q)).length;
+        state.editorPage = Math.max(1, Math.ceil(cnt / state.editorPageSize));
+        renderEditor();
+      });
+      document.getElementById('editorPageSelect').addEventListener('change', e => {
+        state.editorPage = Math.max(1, parseInt(e.target.value, 10) || 1);
         renderEditor();
       });
 
