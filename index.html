@@ -1210,8 +1210,28 @@
       else if (state.activeTab === 'editor') renderEditor();
     }
 
+    const TAB_STORAGE_KEY = 'electoral_active_tab:' + (window.location.pathname || 'default');
+    const VALID_TABS = new Set(['overview', 'stations', 'editor']);
+
+    function getSavedTab() {
+      const hashTab = (window.location.hash || '').replace(/^#/, '').trim();
+      if (VALID_TABS.has(hashTab)) return hashTab;
+      try {
+        const stored = localStorage.getItem(TAB_STORAGE_KEY);
+        if (VALID_TABS.has(stored)) return stored;
+      } catch (_) {}
+      return 'overview';
+    }
+
     function switchTab(tab) {
+      if (!VALID_TABS.has(tab)) tab = 'overview';
       state.activeTab = tab;
+      try { localStorage.setItem(TAB_STORAGE_KEY, tab); } catch (_) {}
+      try {
+        if (window.location.hash !== '#' + tab) {
+          history.replaceState(null, '', '#' + tab);
+        }
+      } catch (_) {}
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
         btn.classList.toggle('border-[#216b49]', active);
@@ -1523,9 +1543,13 @@
         window.__masterPollTimer = setInterval(() => pollMasterJson(false), 30000);
       }
 
-      renderAll(false);
+      switchTab(getSavedTab());
     }
 
+    window.addEventListener('hashchange', () => {
+      const hashTab = (window.location.hash || '').replace(/^#/, '').trim();
+      if (VALID_TABS.has(hashTab) && hashTab !== state.activeTab) switchTab(hashTab);
+    });
     window.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
