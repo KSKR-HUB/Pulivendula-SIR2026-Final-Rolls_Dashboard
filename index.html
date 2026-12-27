@@ -1216,32 +1216,6 @@
       document.getElementById('viewStations').classList.toggle('hidden', tab !== 'stations');
       document.getElementById('viewEditor').classList.toggle('hidden', tab !== 'editor');
 
-      // Auto-sync with ./master_data.json when hosted on GitHub Pages, Netlify, or local server
-      async function pollMasterJson(silent = true) {
-        if (!/^https?:$/i.test(window.location.protocol)) return;
-        try {
-          const res = await fetch('./master_data.json?_t=' + Date.now(), { cache: 'no-store' });
-          if (!res.ok) return;
-          const payload = await res.json();
-          const arr = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.parts) ? payload.parts : null);
-          if (!arr || arr.length === 0) return;
-          const sig = JSON.stringify(arr);
-          if (sig !== window.__lastJsonSig) {
-            const firstLoad = !window.__lastJsonSig;
-            window.__lastJsonSig = sig;
-            state.parts = arr.map(rawToPartObj);
-            const updatedAt = (!Array.isArray(payload) && payload.updated_at) ? ` • Synced ${payload.updated_at}` : '';
-            state.sourceName = 'Live Electoral Roll' + updatedAt;
-            renderAll(!firstLoad);
-            if (!firstLoad && !silent) showToast('Dashboard updated from MASTER sheet');
-          }
-        } catch (_) {}
-      }
-      if (!paramSheet && /^https?:$/i.test(window.location.protocol)) {
-        pollMasterJson(true);
-        setInterval(() => pollMasterJson(false), 30000);
-      }
-
       renderAll(false);
     }
 
@@ -1510,6 +1484,33 @@
         fetchLiveGoogleSheet(paramSheet, true);
       } else if (savedUrl) {
         document.getElementById('sheetUrlInput').value = savedUrl;
+      }
+
+      // Auto-sync with ./master_data.json when hosted on GitHub Pages, Netlify, or local server
+      async function pollMasterJson(silent = true) {
+        if (!/^https?:$/i.test(window.location.protocol)) return;
+        try {
+          const res = await fetch('./master_data.json?_t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return;
+          const payload = await res.json();
+          const arr = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.parts) ? payload.parts : null);
+          if (!arr || arr.length === 0) return;
+          const sig = JSON.stringify(arr);
+          if (sig !== window.__lastJsonSig) {
+            const firstLoad = !window.__lastJsonSig;
+            window.__lastJsonSig = sig;
+            state.parts = arr.map(rawToPartObj);
+            const updatedAt = (!Array.isArray(payload) && payload.updated_at) ? ` • Synced ${payload.updated_at}` : '';
+            state.sourceName = 'Live Electoral Roll' + updatedAt;
+            renderAll(!firstLoad);
+            if (!firstLoad && !silent) showToast('Dashboard updated from MASTER sheet');
+          }
+        } catch (_) {}
+      }
+      if (!paramSheet && /^https?:$/i.test(window.location.protocol)) {
+        pollMasterJson(true);
+        if (window.__masterPollTimer) clearInterval(window.__masterPollTimer);
+        window.__masterPollTimer = setInterval(() => pollMasterJson(false), 30000);
       }
 
       renderAll(false);
