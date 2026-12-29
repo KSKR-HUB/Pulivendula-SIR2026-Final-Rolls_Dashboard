@@ -165,7 +165,10 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center overflow-x-auto">
         <nav class="flex items-center gap-1.5" aria-label="Dashboard sections">
           <button id="tabOverview" type="button" data-tab="overview" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#059669] text-[#0f172a] whitespace-nowrap transition cursor-pointer">
-            Overview &amp; Analytics <span class="text-[11px] font-normal text-[#475569] ml-1">అవలోకనం</span>
+            Overview &amp; Analytics <span class="text-[11px] font-normal text-[#475569] ml-1">సారాంశం &amp; గణాంకాల విశ్లేషణ</span>
+          </button>
+          <button id="tabVoters" type="button" data-tab="voters" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#475569] hover:text-[#0f172a] whitespace-nowrap transition cursor-pointer">
+            Part Voters List <span class="text-[11px] font-normal opacity-80 ml-1">బూత్ వారీ ఓటర్ల జాబితా</span>
           </button>
           <button id="tabStations" type="button" data-tab="stations" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#475569] hover:text-[#0f172a] whitespace-nowrap transition cursor-pointer">
             Polling Booths / Stations (<span id="tabPartCount">309</span>) <span class="text-[11px] font-normal opacity-80 ml-1">పోలింగ్ బూత్‌లు</span>
@@ -337,6 +340,128 @@
               </thead>
               <tbody id="summaryDelBody" class="divide-y divide-[#e2e8f0] tabular-nums"></tbody>
             </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1B: PER PART / POLLING STATION VOTERS LIST ==================== -->
+    <section id="viewVoters" class="hidden space-y-4">
+      <div class="warm-card p-4 sm:p-5 space-y-4">
+        <!-- Header + Part Navigation -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[#0f172a]">Part / Polling Station Voters List <span class="font-medium text-[#475569] text-xs sm:text-sm">/ బూత్ వారీ ఓటర్ల జాబితా</span></h2>
+            <p class="text-xs text-[#475569]">Browse all voters for any polling station • Search by EPIC No., Name, or House No. &amp; sort by gender</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnVoterPartFirst" type="button" title="First Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">⟪ First</button>
+            <button id="btnVoterPartPrev" type="button" title="Previous Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">‹ Back</button>
+            <span id="voterPartPosLabel" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] tabular-nums">Part 1 / —</span>
+            <button id="btnVoterPartNext" type="button" title="Next Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next ›</button>
+            <button id="btnVoterPartLast" type="button" title="Last Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Last ⟫</button>
+          </div>
+        </div>
+
+        <!-- Part Selector & Direct Jump -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-[#f8fafc] p-3 rounded-xl border border-[#e2e8f0]">
+          <div class="flex-1 min-w-0">
+            <label for="voterPartSelect" class="block text-[11px] font-semibold text-[#475569] mb-1">Select Polling Station / పోలింగ్ బూత్ ఎంచుకోండి</label>
+            <select id="voterPartSelect" class="w-full px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 cursor-pointer"></select>
+          </div>
+          <div class="sm:w-52 shrink-0">
+            <label for="voterPartJumpInput" class="block text-[11px] font-semibold text-[#475569] mb-1">Jump to Part # / బూత్ నం.</label>
+            <div class="flex items-center gap-1.5">
+              <input id="voterPartJumpInput" type="number" min="1" placeholder="Part #" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] tabular-nums focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
+              <button id="btnVoterPartJump" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#059669] hover:bg-[#047857] text-white transition cursor-pointer shrink-0">Go</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Part Summary Pills -->
+        <div id="voterPartSummaryStrip" class="flex flex-wrap items-center gap-2 text-xs"></div>
+
+        <!-- Search, Gender Sort & Filter Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div class="md:col-span-5 relative">
+            <input id="voterSearchInput" type="text" placeholder="Search by EPIC No., Voter Name, or House No. (EPIC / పేరు / ఇంటి నం.)..." class="w-full pl-3.5 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
+            <button id="btnClearVoterSearch" type="button" title="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-xs font-bold text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0] cursor-pointer">×</button>
+          </div>
+          <div class="md:col-span-2">
+            <select id="voterSearchField" class="w-full px-2.5 py-2 text-xs rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer">
+              <option value="all">Search: All Fields</option>
+              <option value="epic">Search: EPIC No.</option>
+              <option value="name">Search: Voter Name</option>
+              <option value="house">Search: House No.</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <select id="voterSortSelect" class="w-full px-2.5 py-2 text-xs rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer">
+              <option value="slAsc">Sort: Serial Order</option>
+              <option value="genderMF">Sort: Gender (Male → Female)</option>
+              <option value="genderFM">Sort: Gender (Female → Male)</option>
+              <option value="ageAsc">Sort: Age (Youngest ↑)</option>
+              <option value="ageDesc">Sort: Age (Oldest ↓)</option>
+              <option value="nameAsc">Sort: Name (A → Z)</option>
+              <option value="houseAsc">Sort: House No.</option>
+            </select>
+          </div>
+          <div class="md:col-span-3 flex gap-2">
+            <select id="voterGenderFilter" class="w-1/2 px-2.5 py-2 text-xs rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer">
+              <option value="all">All Genders</option>
+              <option value="M">Male (పురుషులు)</option>
+              <option value="F">Female (స్త్రీలు)</option>
+              <option value="O">Other (ఇతరులు)</option>
+            </select>
+            <select id="voterStatusFilter" class="w-1/2 px-2.5 py-2 text-xs rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer">
+              <option value="all">All Status</option>
+              <option value="active">Active Only</option>
+              <option value="deleted">Deleted Only</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Result Count -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+          <span id="voterResultCount" class="font-medium">Loading voters...</span>
+          <div class="flex items-center gap-2">
+            <label for="voterPageSize" class="text-[11px]">Rows:</label>
+            <select id="voterPageSize" class="px-2 py-1 text-xs rounded-lg border border-[#cbd5e1] bg-white cursor-pointer">
+              <option value="50">50 / page</option>
+              <option value="100" selected>100 / page</option>
+              <option value="250">250 / page</option>
+              <option value="0">Show All</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Voters Table -->
+        <div class="overflow-x-auto rounded-xl border border-[#cbd5e1]">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-[#f1f5f9] text-[#334155] border-b border-[#cbd5e1]">
+              <tr>
+                <th class="py-2.5 px-2.5 font-bold w-14">#</th>
+                <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">EPIC No.</th>
+                <th class="py-2.5 px-2.5 font-bold">Voter Name / ఓటరు పేరు</th>
+                <th class="py-2.5 px-2.5 font-bold">Relation / బంధువు</th>
+                <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">House No. / ఇంటి నం.</th>
+                <th class="py-2.5 px-2.5 font-bold text-right w-14">Age</th>
+                <th id="thVoterGender" title="Click to toggle Gender sort" class="py-2.5 px-2.5 font-bold cursor-pointer select-none hover:text-[#059669] whitespace-nowrap">Gender / లింగం ⇅</th>
+                <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Status</th>
+              </tr>
+            </thead>
+            <tbody id="voterTableBody" class="divide-y divide-[#e2e8f0] bg-white"></tbody>
+          </table>
+        </div>
+
+        <!-- Table Pagination Controls -->
+        <div id="voterPaginationBar" class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+          <span id="voterPageInfo" class="text-[#475569] tabular-nums"></span>
+          <div class="flex items-center gap-1.5">
+            <button id="btnVoterPageFirst" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">⟪ First</button>
+            <button id="btnVoterPagePrev" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">‹ Back</button>
+            <button id="btnVoterPageNext" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next ›</button>
+            <button id="btnVoterPageLast" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Last ⟫</button>
           </div>
         </div>
       </div>
@@ -578,6 +703,17 @@
       editorPage: 1,
       editorPageSize: 20,
       selectedPartNo: null,
+      voterPartNo: 1,
+      voterSearch: '',
+      voterSearchField: 'all',
+      voterGenderFilter: 'all',
+      voterStatusFilter: 'all',
+      voterSort: 'slAsc',
+      voterPage: 1,
+      voterPageSize: 100,
+      voterCache: {},
+      voterLoading: false,
+      voterError: '',
       syncUrl: '',
       autoSyncTimer: null
     };
@@ -1215,16 +1351,230 @@
       });
     }
 
+    function getSortedPartNos() {
+      return state.parts.map(p => p.partNo).sort((a, b) => a - b);
+    }
+
+    function populateVoterPartSelect() {
+      const sel = document.getElementById('voterPartSelect');
+      if (!sel) return;
+      const sorted = [...state.parts].sort((a, b) => a.partNo - b.partNo);
+      if (sel.options.length === sorted.length && sel.dataset.count === String(sorted.length)) {
+        sel.value = String(state.voterPartNo);
+        return;
+      }
+      sel.innerHTML = sorted.map(p => `<option value="${p.partNo}">${escapeHtml(p.name)}</option>`).join('');
+      sel.dataset.count = String(sorted.length);
+      const jumpEl = document.getElementById('voterPartJumpInput');
+      if (jumpEl && sorted.length) {
+        jumpEl.min = String(sorted[0].partNo);
+        jumpEl.max = String(sorted[sorted.length - 1].partNo);
+      }
+      if (!sorted.some(p => p.partNo === state.voterPartNo) && sorted.length) {
+        state.voterPartNo = sorted[0].partNo;
+      }
+      sel.value = String(state.voterPartNo);
+    }
+
+    async function loadPartVoters(partNo, force = false) {
+      const partNos = getSortedPartNos();
+      if (!partNos.length) return;
+      if (!partNos.includes(partNo)) partNo = partNos[0];
+      state.voterPartNo = partNo;
+      state.voterPage = 1;
+      state.voterError = '';
+
+      const sel = document.getElementById('voterPartSelect');
+      if (sel) sel.value = String(partNo);
+      const jumpEl = document.getElementById('voterPartJumpInput');
+      if (jumpEl) jumpEl.value = String(partNo);
+
+      if (!force && state.voterCache[partNo]) {
+        state.voterLoading = false;
+        renderVotersTable();
+        return;
+      }
+
+      state.voterLoading = true;
+      renderVotersTable();
+      try {
+        const res = await fetch(`./voters/part_${partNo}.json?_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.voterCache[partNo] = data;
+        state.voterLoading = false;
+        if (state.voterPartNo === partNo) renderVotersTable();
+      } catch (err) {
+        state.voterLoading = false;
+        state.voterError = /^https?:$/i.test(window.location.protocol)
+          ? `Could not load voters for Part ${partNo} (${err.message}).`
+          : 'Per-part voter lists load automatically on GitHub Pages or via a local web server (python3 -m http.server).';
+        if (state.voterPartNo === partNo) renderVotersTable();
+      }
+    }
+
+    function renderVotersTab() {
+      populateVoterPartSelect();
+      if (state.voterCache[state.voterPartNo]) {
+        renderVotersTable();
+      } else if (!state.voterLoading) {
+        loadPartVoters(state.voterPartNo);
+      }
+    }
+
+    function renderVotersTable() {
+      const partNos = getSortedPartNos();
+      const idx = partNos.indexOf(state.voterPartNo);
+      const totalParts = partNos.length;
+      const posEl = document.getElementById('voterPartPosLabel');
+      if (posEl) posEl.textContent = `Part ${state.voterPartNo} (${idx >= 0 ? idx + 1 : 1} / ${totalParts})`;
+      const bFirst = document.getElementById('btnVoterPartFirst');
+      const bPrev = document.getElementById('btnVoterPartPrev');
+      const bNext = document.getElementById('btnVoterPartNext');
+      const bLast = document.getElementById('btnVoterPartLast');
+      if (bFirst) bFirst.disabled = idx <= 0;
+      if (bPrev) bPrev.disabled = idx <= 0;
+      if (bNext) bNext.disabled = idx < 0 || idx >= totalParts - 1;
+      if (bLast) bLast.disabled = idx < 0 || idx >= totalParts - 1;
+
+      const tbody = document.getElementById('voterTableBody');
+      const countEl = document.getElementById('voterResultCount');
+      const stripEl = document.getElementById('voterPartSummaryStrip');
+      const pageInfoEl = document.getElementById('voterPageInfo');
+      const pagBar = document.getElementById('voterPaginationBar');
+      if (!tbody) return;
+
+      const partMeta = state.parts.find(p => p.partNo === state.voterPartNo);
+      if (stripEl && partMeta) {
+        const m = partMetrics(partMeta);
+        stripEl.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] font-semibold">Active Eligible: ${fmt(m.total)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-semibold">♂ Male: ${fmt(m.male)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff] font-semibold">♀ Female: ${fmt(m.female)}</span>
+          ${m.other > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-[#fffbeb] text-[#b45309] border border-[#fde68a] font-semibold">⚧ Other: ${fmt(m.other)}</span>` : ''}
+          <span class="px-2.5 py-1 rounded-lg bg-[#fff1f2] text-[#be123c] border border-[#fecdd3] font-semibold">Deleted: ${fmt(m.delTotal)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#f8fafc] text-[#334155] border border-[#cbd5e1] font-medium">Gross Roll: ${fmt(m.grossRoll)}</span>
+        `;
+      }
+
+      if (state.voterLoading) {
+        if (countEl) countEl.textContent = `Loading Part ${state.voterPartNo} voters...`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#475569]">Loading voters for Part ${state.voterPartNo}...</td></tr>`;
+        if (pagBar) pagBar.classList.add('hidden');
+        return;
+      }
+      if (state.voterError) {
+        if (countEl) countEl.textContent = 'Unable to load voter list';
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#be123c]">${escapeHtml(state.voterError)}</td></tr>`;
+        if (pagBar) pagBar.classList.add('hidden');
+        return;
+      }
+
+      const data = state.voterCache[state.voterPartNo];
+      const allRows = (data && Array.isArray(data.voters)) ? data.voters : [];
+      const q = state.voterSearch.trim().toLowerCase();
+      const field = state.voterSearchField;
+      const gFilter = state.voterGenderFilter;
+      const sFilter = state.voterStatusFilter;
+
+      let filtered = allRows.filter(r => {
+        if (gFilter !== 'all' && r[7] !== gFilter) return false;
+        if (sFilter === 'active' && r[8] === 1) return false;
+        if (sFilter === 'deleted' && r[8] !== 1) return false;
+        if (!q) return true;
+        if (field === 'epic') return String(r[1] || '').toLowerCase().includes(q);
+        if (field === 'name') return String(r[2] || '').toLowerCase().includes(q) || String(r[4] || '').toLowerCase().includes(q);
+        if (field === 'house') return String(r[5] || '').toLowerCase().includes(q);
+        return (
+          String(r[1] || '').toLowerCase().includes(q) ||
+          String(r[2] || '').toLowerCase().includes(q) ||
+          String(r[4] || '').toLowerCase().includes(q) ||
+          String(r[5] || '').toLowerCase().includes(q)
+        );
+      });
+
+      const gRankMF = { M: 0, F: 1, O: 2 };
+      const gRankFM = { F: 0, M: 1, O: 2 };
+      const sort = state.voterSort;
+      filtered = [...filtered].sort((a, b) => {
+        if (sort === 'genderMF') return ((gRankMF[a[7]] ?? 2) - (gRankMF[b[7]] ?? 2)) || (a[0] - b[0]);
+        if (sort === 'genderFM') return ((gRankFM[a[7]] ?? 2) - (gRankFM[b[7]] ?? 2)) || (a[0] - b[0]);
+        if (sort === 'ageAsc') return ((a[6] ?? 999) - (b[6] ?? 999)) || (a[0] - b[0]);
+        if (sort === 'ageDesc') return ((b[6] ?? -1) - (a[6] ?? -1)) || (a[0] - b[0]);
+        if (sort === 'nameAsc') return String(a[2] || '').localeCompare(String(b[2] || '')) || (a[0] - b[0]);
+        if (sort === 'houseAsc') return String(a[5] || '').localeCompare(String(b[5] || ''), undefined, { numeric: true }) || (a[0] - b[0]);
+        return a[0] - b[0];
+      });
+
+      const totalMatched = filtered.length;
+      const pageSize = state.voterPageSize > 0 ? state.voterPageSize : Math.max(1, totalMatched);
+      const totalPages = Math.max(1, Math.ceil(totalMatched / pageSize));
+      if (state.voterPage > totalPages) state.voterPage = totalPages;
+      if (state.voterPage < 1) state.voterPage = 1;
+      const start = (state.voterPage - 1) * pageSize;
+      const slice = filtered.slice(start, start + pageSize);
+
+      if (countEl) {
+        countEl.textContent = q || gFilter !== 'all' || sFilter !== 'all'
+          ? `Showing ${fmt(totalMatched)} matching voters out of ${fmt(allRows.length)} in Part ${state.voterPartNo}`
+          : `Showing ${fmt(allRows.length)} total voters in Part ${state.voterPartNo}`;
+      }
+
+      if (!slice.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#64748b]">No voters match your current search or filter criteria.</td></tr>`;
+      } else {
+        tbody.innerHTML = slice.map(r => {
+          const [sl, epic, name, relType, relName, houseNo, age, gCode, isDel] = r;
+          const gBadge = gCode === 'M'
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]">Male</span>'
+            : gCode === 'F'
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff]">Female</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fffbeb] text-[#b45309] border border-[#fde68a]">Other</span>';
+          const statusBadge = isDel === 1
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff1f2] text-[#be123c] border border-[#fecdd3]">Deleted</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]">Active</span>';
+          const relDisplay = relName ? `${relType ? `<span class="text-[#64748b]">${escapeHtml(relType)}:</span> ` : ''}${escapeHtml(relName)}` : '—';
+          return `<tr class="hover:bg-[#f8fafc] transition ${isDel === 1 ? 'bg-[#fff1f2]/35' : ''}">
+            <td class="py-2 px-2.5 text-[#64748b] tabular-nums">${sl}</td>
+            <td class="py-2 px-2.5 font-mono text-[11px] font-semibold text-[#0f172a] whitespace-nowrap">${escapeHtml(epic || '—')}</td>
+            <td class="py-2 px-2.5 font-semibold text-[#0f172a]">${escapeHtml(name || '—')}</td>
+            <td class="py-2 px-2.5 text-[#334155]">${relDisplay}</td>
+            <td class="py-2 px-2.5 text-[#334155] whitespace-nowrap">${escapeHtml(houseNo || '—')}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums text-[#0f172a]">${age ?? '—'}</td>
+            <td class="py-2 px-2.5 whitespace-nowrap">${gBadge}</td>
+            <td class="py-2 px-2.5 whitespace-nowrap">${statusBadge}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      if (pagBar) {
+        pagBar.classList.toggle('hidden', totalMatched === 0);
+        if (pageInfoEl) {
+          const endIdx = Math.min(start + slice.length, totalMatched);
+          pageInfoEl.textContent = `Rows ${fmt(start + 1)}–${fmt(endIdx)} of ${fmt(totalMatched)} • Page ${state.voterPage} of ${totalPages}`;
+        }
+        const pf = document.getElementById('btnVoterPageFirst');
+        const pp = document.getElementById('btnVoterPagePrev');
+        const pn = document.getElementById('btnVoterPageNext');
+        const pl = document.getElementById('btnVoterPageLast');
+        if (pf) pf.disabled = state.voterPage <= 1;
+        if (pp) pp.disabled = state.voterPage <= 1;
+        if (pn) pn.disabled = state.voterPage >= totalPages;
+        if (pl) pl.disabled = state.voterPage >= totalPages;
+      }
+    }
+
     function renderAll(animateKpi = false) {
       const agg = computeAggregates();
       renderKpis(agg, animateKpi);
       if (state.activeTab === 'overview') renderOverview(agg);
+      else if (state.activeTab === 'voters') renderVotersTab();
       else if (state.activeTab === 'stations') renderStations(agg);
       else if (state.activeTab === 'editor') renderEditor();
     }
 
     const TAB_STORAGE_KEY = 'electoral_active_tab:' + (window.location.pathname || 'default');
-    const VALID_TABS = new Set(['overview', 'stations', 'editor']);
+    const VALID_TABS = new Set(['overview', 'voters', 'stations', 'editor']);
 
     function getSavedTab() {
       const hashTab = (window.location.hash || '').replace(/^#/, '').trim();
@@ -1254,6 +1604,7 @@
         btn.classList.toggle('text-[#475569]', !active);
       });
       document.getElementById('viewOverview').classList.toggle('hidden', tab !== 'overview');
+      document.getElementById('viewVoters').classList.toggle('hidden', tab !== 'voters');
       document.getElementById('viewStations').classList.toggle('hidden', tab !== 'stations');
       document.getElementById('viewEditor').classList.toggle('hidden', tab !== 'editor');
 
@@ -1546,6 +1897,93 @@
         if (window.__masterPollTimer) clearInterval(window.__masterPollTimer);
         window.__masterPollTimer = setInterval(() => pollMasterJson(false), 30000);
       }
+
+      // Part Voters List tab controls
+      document.getElementById('voterPartSelect').addEventListener('change', e => {
+        loadPartVoters(Number(e.target.value));
+      });
+      const jumpToEnteredPart = () => {
+        const raw = Number(document.getElementById('voterPartJumpInput').value);
+        const partNos = getSortedPartNos();
+        if (!partNos.includes(raw)) {
+          showToast(`Enter a valid Part number (${partNos[0]}–${partNos[partNos.length - 1]})`);
+          return;
+        }
+        loadPartVoters(raw);
+      };
+      document.getElementById('btnVoterPartJump').addEventListener('click', jumpToEnteredPart);
+      document.getElementById('voterPartJumpInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jumpToEnteredPart(); }
+      });
+      document.getElementById('btnVoterPartFirst').addEventListener('click', () => {
+        const partNos = getSortedPartNos();
+        if (partNos.length) loadPartVoters(partNos[0]);
+      });
+      document.getElementById('btnVoterPartPrev').addEventListener('click', () => {
+        const partNos = getSortedPartNos();
+        const idx = partNos.indexOf(state.voterPartNo);
+        if (idx > 0) loadPartVoters(partNos[idx - 1]);
+      });
+      document.getElementById('btnVoterPartNext').addEventListener('click', () => {
+        const partNos = getSortedPartNos();
+        const idx = partNos.indexOf(state.voterPartNo);
+        if (idx >= 0 && idx < partNos.length - 1) loadPartVoters(partNos[idx + 1]);
+      });
+      document.getElementById('btnVoterPartLast').addEventListener('click', () => {
+        const partNos = getSortedPartNos();
+        if (partNos.length) loadPartVoters(partNos[partNos.length - 1]);
+      });
+
+      const voterSearchEl = document.getElementById('voterSearchInput');
+      const btnClearSearch = document.getElementById('btnClearVoterSearch');
+      voterSearchEl.addEventListener('input', e => {
+        state.voterSearch = e.target.value;
+        btnClearSearch.classList.toggle('hidden', !state.voterSearch);
+        state.voterPage = 1;
+        renderVotersTable();
+      });
+      btnClearSearch.addEventListener('click', () => {
+        voterSearchEl.value = '';
+        state.voterSearch = '';
+        btnClearSearch.classList.add('hidden');
+        state.voterPage = 1;
+        renderVotersTable();
+      });
+      document.getElementById('voterSearchField').addEventListener('change', e => {
+        state.voterSearchField = e.target.value;
+        state.voterPage = 1;
+        renderVotersTable();
+      });
+      document.getElementById('voterSortSelect').addEventListener('change', e => {
+        state.voterSort = e.target.value;
+        state.voterPage = 1;
+        renderVotersTable();
+      });
+      document.getElementById('voterGenderFilter').addEventListener('change', e => {
+        state.voterGenderFilter = e.target.value;
+        state.voterPage = 1;
+        renderVotersTable();
+      });
+      document.getElementById('voterStatusFilter').addEventListener('change', e => {
+        state.voterStatusFilter = e.target.value;
+        state.voterPage = 1;
+        renderVotersTable();
+      });
+      document.getElementById('thVoterGender').addEventListener('click', () => {
+        state.voterSort = state.voterSort === 'genderMF' ? 'genderFM' : 'genderMF';
+        document.getElementById('voterSortSelect').value = state.voterSort;
+        state.voterPage = 1;
+        renderVotersTable();
+      });
+      document.getElementById('voterPageSize').addEventListener('change', e => {
+        state.voterPageSize = Number(e.target.value) || 0;
+        state.voterPage = 1;
+        renderVotersTable();
+      });
+      document.getElementById('btnVoterPageFirst').addEventListener('click', () => { state.voterPage = 1; renderVotersTable(); });
+      document.getElementById('btnVoterPagePrev').addEventListener('click', () => { state.voterPage = Math.max(1, state.voterPage - 1); renderVotersTable(); });
+      document.getElementById('btnVoterPageNext').addEventListener('click', () => { state.voterPage += 1; renderVotersTable(); });
+      document.getElementById('btnVoterPageLast').addEventListener('click', () => { state.voterPage = 999999; renderVotersTable(); });
 
       switchTab(getSavedTab());
     }
