@@ -1363,7 +1363,7 @@
         sel.value = String(state.voterPartNo);
         return;
       }
-      sel.innerHTML = sorted.map(p => `<option value="${p.partNo}">${escapeHtml(p.name)}</option>`).join('');
+      sel.innerHTML = sorted.map(p => `<option value="${p.partNo}">${escapeHtml(p.label)}</option>`).join('');
       sel.dataset.count = String(sorted.length);
       const jumpEl = document.getElementById('voterPartJumpInput');
       if (jumpEl && sorted.length) {
@@ -1446,7 +1446,7 @@
 
       const partMeta = state.parts.find(p => p.partNo === state.voterPartNo);
       if (stripEl && partMeta) {
-        const m = partMetrics(partMeta);
+        const m = computePartMetrics(partMeta);
         stripEl.innerHTML = `
           <span class="px-2.5 py-1 rounded-lg bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] font-semibold">Active Eligible: ${fmt(m.total)}</span>
           <span class="px-2.5 py-1 rounded-lg bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-semibold">♂ Male: ${fmt(m.male)}</span>
