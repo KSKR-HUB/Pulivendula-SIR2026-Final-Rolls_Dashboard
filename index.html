@@ -1490,6 +1490,11 @@
         const sEl = document.getElementById('voterSearchInput');
         if (sEl) sEl.focus();
       } else {
+        state.voterSearch = '';
+        const sEl = document.getElementById('voterSearchInput');
+        if (sEl) sEl.value = '';
+        const clrBtn = document.getElementById('btnClearVoterSearch');
+        if (clrBtn) clrBtn.classList.add('hidden');
         renderVotersTab();
       }
     }
