@@ -354,17 +354,26 @@
             <h2 class="text-sm sm:text-base font-bold text-[#0f172a]">Part / Polling Station Voters List <span class="font-medium text-[#475569] text-xs sm:text-sm">/ బూత్ వారీ ఓటర్ల జాబితా</span></h2>
             <p class="text-xs text-[#475569]">Browse all voters for any polling station • Search by EPIC No., Name, or House No. &amp; sort by gender</p>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btnVoterPartFirst" type="button" title="First Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">⟪ First</button>
-            <button id="btnVoterPartPrev" type="button" title="Previous Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">‹ Back</button>
-            <span id="voterPartPosLabel" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] tabular-nums">Part 1 / —</span>
-            <button id="btnVoterPartNext" type="button" title="Next Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next ›</button>
-            <button id="btnVoterPartLast" type="button" title="Last Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Last ⟫</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnToggleAllPartsSearch" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1d4ed8] border border-[#bfdbfe] cursor-pointer transition">Search Across All Parts</button>
+            <div id="voterPartButtons" class="flex flex-wrap items-center gap-1.5">
+              <button id="btnVoterPartFirst" type="button" title="First Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">⟪ First</button>
+              <button id="btnVoterPartPrev" type="button" title="Previous Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">‹ Back</button>
+              <span id="voterPartPosLabel" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] tabular-nums">Part 1 / —</span>
+              <button id="btnVoterPartNext" type="button" title="Next Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next ›</button>
+              <button id="btnVoterPartLast" type="button" title="Last Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Last ⟫</button>
+            </div>
           </div>
         </div>
 
+        <!-- All-Parts Mode Banner (hidden in default per-part mode) -->
+        <div id="allPartsBanner" class="hidden flex flex-wrap items-center justify-between gap-2 bg-[#eff6ff] border border-[#bfdbfe] text-[#1e40af] px-3.5 py-2.5 rounded-xl text-xs">
+          <span><strong>Constituency-Wide Search Active</strong> — Search EPIC No., Voter Name, or House No. across all polling stations. Click any <strong>Part #</strong> badge in results to open that booth's full voter list.</span>
+          <button id="btnExitAllParts" type="button" class="px-2.5 py-1 rounded-lg font-semibold bg-white hover:bg-[#dbeafe] text-[#1d4ed8] border border-[#93c5fd] cursor-pointer transition shrink-0">← Back to Part View</button>
+        </div>
+
         <!-- Part Selector & Direct Jump -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-[#f8fafc] p-3 rounded-xl border border-[#e2e8f0]">
+        <div id="voterPartNavBar" class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-[#f8fafc] p-3 rounded-xl border border-[#e2e8f0]">
           <div class="flex-1 min-w-0">
             <label for="voterPartSelect" class="block text-[11px] font-semibold text-[#475569] mb-1">Select Polling Station / పోలింగ్ బూత్ ఎంచుకోండి</label>
             <select id="voterPartSelect" class="w-full px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 cursor-pointer"></select>
@@ -440,10 +449,10 @@
           <table class="w-full text-xs text-left border-collapse">
             <thead class="bg-[#f1f5f9] text-[#334155] border-b border-[#cbd5e1]">
               <tr>
-                <th class="py-2.5 px-2.5 font-bold w-14">#</th>
+                <th id="thVoterCol1" class="py-2.5 px-2.5 font-bold w-14 whitespace-nowrap">#</th>
                 <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">EPIC No.</th>
                 <th class="py-2.5 px-2.5 font-bold">Voter Name / ఓటరు పేరు</th>
-                <th class="py-2.5 px-2.5 font-bold">Relation / బంధువు</th>
+                <th id="thVoterCol4" class="py-2.5 px-2.5 font-bold">Relation / బంధువు</th>
                 <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">House No. / ఇంటి నం.</th>
                 <th class="py-2.5 px-2.5 font-bold text-right w-14">Age</th>
                 <th id="thVoterGender" title="Click to toggle Gender sort" class="py-2.5 px-2.5 font-bold cursor-pointer select-none hover:text-[#059669] whitespace-nowrap">Gender / లింగం ⇅</th>
@@ -714,6 +723,11 @@
       voterCache: {},
       voterLoading: false,
       voterError: '',
+      allPartsMode: false,
+      allPartsIndex: null,
+      allPartsLoading: false,
+      allPartsProgress: '',
+      allPartsError: '',
       syncUrl: '',
       autoSyncTimer: null
     };
@@ -1413,8 +1427,195 @@
       }
     }
 
+    async function loadAllPartsIndex() {
+      if (state.allPartsIndex || state.allPartsLoading) return;
+      state.allPartsLoading = true;
+      state.allPartsError = '';
+      state.allPartsProgress = 'starting...';
+      renderVotersTable();
+      try {
+        const metaRes = await fetch(`./voters/search_meta.json?_t=${Date.now()}`, { cache: 'no-store' });
+        if (!metaRes.ok) throw new Error(`HTTP ${metaRes.status}`);
+        const meta = await metaRes.json();
+        const n = Number(meta.chunks) || 0;
+        if (n <= 0) throw new Error('Search index is empty');
+        let done = 0;
+        state.allPartsProgress = `0 / ${n} chunks`;
+        renderVotersTable();
+        const chunkArrays = await Promise.all(
+          Array.from({ length: n }, (_, i) =>
+            fetch(`./voters/search_chunk_${i}.json`, { cache: 'default' })
+              .then(r => { if (!r.ok) throw new Error(`Chunk ${i} HTTP ${r.status}`); return r.json(); })
+              .then(arr => { done += 1; state.allPartsProgress = `${done} / ${n} chunks`; if (state.allPartsMode) renderVotersTable(); return arr; })
+          )
+        );
+        state.allPartsIndex = chunkArrays.flat();
+        state.allPartsLoading = false;
+        state.allPartsProgress = '';
+        if (state.allPartsMode) renderVotersTable();
+      } catch (err) {
+        state.allPartsLoading = false;
+        state.allPartsError = /^https?:$/i.test(window.location.protocol)
+          ? `Could not load constituency search index (${err.message}).`
+          : 'Constituency-wide search loads automatically on GitHub Pages or via a local web server.';
+        if (state.allPartsMode) renderVotersTable();
+      }
+    }
+
+    function setAllPartsMode(enabled) {
+      state.allPartsMode = !!enabled;
+      state.voterPage = 1;
+      const btn = document.getElementById('btnToggleAllPartsSearch');
+      const navBar = document.getElementById('voterPartNavBar');
+      const partBtns = document.getElementById('voterPartButtons');
+      const strip = document.getElementById('voterPartSummaryStrip');
+      const banner = document.getElementById('allPartsBanner');
+      if (btn) {
+        btn.textContent = state.allPartsMode ? '← Back to Part View' : 'Search Across All Parts';
+        btn.classList.toggle('bg-[#1d4ed8]', state.allPartsMode);
+        btn.classList.toggle('text-white', state.allPartsMode);
+        btn.classList.toggle('border-[#1d4ed8]', state.allPartsMode);
+        btn.classList.toggle('bg-[#eff6ff]', !state.allPartsMode);
+        btn.classList.toggle('text-[#1d4ed8]', !state.allPartsMode);
+        btn.classList.toggle('border-[#bfdbfe]', !state.allPartsMode);
+      }
+      if (navBar) navBar.classList.toggle('hidden', state.allPartsMode);
+      if (partBtns) partBtns.classList.toggle('hidden', state.allPartsMode);
+      if (strip) strip.classList.toggle('hidden', state.allPartsMode);
+      if (banner) banner.classList.toggle('hidden', !state.allPartsMode);
+
+      if (state.allPartsMode) {
+        if (!state.allPartsIndex && !state.allPartsLoading) loadAllPartsIndex();
+        else renderVotersTable();
+        const sEl = document.getElementById('voterSearchInput');
+        if (sEl) sEl.focus();
+      } else {
+        renderVotersTab();
+      }
+    }
+
+    function renderAllPartsSearchTable() {
+      const tbody = document.getElementById('voterTableBody');
+      const countEl = document.getElementById('voterResultCount');
+      const pageInfoEl = document.getElementById('voterPageInfo');
+      const pagBar = document.getElementById('voterPaginationBar');
+      const th1 = document.getElementById('thVoterCol1');
+      const th4 = document.getElementById('thVoterCol4');
+      if (th1) th1.textContent = 'Part #';
+      if (th4) th4.textContent = 'Polling Station / బూత్';
+      if (!tbody) return;
+
+      if (state.allPartsLoading) {
+        if (countEl) countEl.textContent = `Loading constituency search index (${state.allPartsProgress})...`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#1d4ed8] font-medium">Loading all-parts search index (${escapeHtml(state.allPartsProgress)})...</td></tr>`;
+        if (pagBar) pagBar.classList.add('hidden');
+        return;
+      }
+      if (state.allPartsError) {
+        if (countEl) countEl.textContent = 'Constituency search unavailable';
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#be123c]">${escapeHtml(state.allPartsError)}</td></tr>`;
+        if (pagBar) pagBar.classList.add('hidden');
+        return;
+      }
+      const idxRows = state.allPartsIndex || [];
+      const q = state.voterSearch.trim().toLowerCase();
+      if (q.length < 2) {
+        if (countEl) countEl.textContent = `Constituency index ready (${fmt(idxRows.length)} voters across ${state.parts.length} parts)`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#475569]">Type at least <strong>2 characters</strong> (EPIC No., Voter Name, or House No.) to search across all ${fmt(idxRows.length)} voters.</td></tr>`;
+        if (pagBar) pagBar.classList.add('hidden');
+        return;
+      }
+
+      const field = state.voterSearchField;
+      const gFilter = state.voterGenderFilter;
+      const sFilter = state.voterStatusFilter;
+      let filtered = [];
+      for (let i = 0; i < idxRows.length; i++) {
+        const r = idxRows[i]; // [partNo, epic, name, houseNo, age, gCode, isDel]
+        if (gFilter !== 'all' && r[5] !== gFilter) continue;
+        if (sFilter === 'active' && r[6] === 1) continue;
+        if (sFilter === 'deleted' && r[6] !== 1) continue;
+        let match = false;
+        if (field === 'epic') match = String(r[1] || '').toLowerCase().includes(q);
+        else if (field === 'name') match = String(r[2] || '').toLowerCase().includes(q);
+        else if (field === 'house') match = String(r[3] || '').toLowerCase().includes(q);
+        else match = String(r[1] || '').toLowerCase().includes(q) || String(r[2] || '').toLowerCase().includes(q) || String(r[3] || '').toLowerCase().includes(q);
+        if (match) filtered.push(r);
+      }
+
+      const gRankMF = { M: 0, F: 1, O: 2 };
+      const gRankFM = { F: 0, M: 1, O: 2 };
+      const sort = state.voterSort;
+      if (sort === 'genderMF') filtered.sort((a, b) => ((gRankMF[a[5]] ?? 2) - (gRankMF[b[5]] ?? 2)) || (a[0] - b[0]));
+      else if (sort === 'genderFM') filtered.sort((a, b) => ((gRankFM[a[5]] ?? 2) - (gRankFM[b[5]] ?? 2)) || (a[0] - b[0]));
+      else if (sort === 'ageAsc') filtered.sort((a, b) => ((a[4] ?? 999) - (b[4] ?? 999)) || (a[0] - b[0]));
+      else if (sort === 'ageDesc') filtered.sort((a, b) => ((b[4] ?? -1) - (a[4] ?? -1)) || (a[0] - b[0]));
+      else if (sort === 'nameAsc') filtered.sort((a, b) => String(a[2] || '').localeCompare(String(b[2] || '')) || (a[0] - b[0]));
+      else if (sort === 'houseAsc') filtered.sort((a, b) => String(a[3] || '').localeCompare(String(b[3] || ''), undefined, { numeric: true }) || (a[0] - b[0]));
+
+      const totalMatched = filtered.length;
+      const pageSize = state.voterPageSize > 0 ? state.voterPageSize : Math.min(500, Math.max(1, totalMatched));
+      const totalPages = Math.max(1, Math.ceil(totalMatched / pageSize));
+      if (state.voterPage > totalPages) state.voterPage = totalPages;
+      if (state.voterPage < 1) state.voterPage = 1;
+      const start = (state.voterPage - 1) * pageSize;
+      const slice = filtered.slice(start, start + pageSize);
+
+      if (countEl) {
+        countEl.textContent = `Found ${fmt(totalMatched)} matching voters across all ${state.parts.length} parts`;
+      }
+
+      const partLabelMap = new Map(state.parts.map(p => [p.partNo, p.label.replace(/^Part\s+\d+\s*-\s*/i, '')]));
+      if (!slice.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#64748b]">No voters found matching "${escapeHtml(state.voterSearch.trim())}" across all parts.</td></tr>`;
+      } else {
+        tbody.innerHTML = slice.map(r => {
+          const [partNo, epic, name, houseNo, age, gCode, isDel] = r;
+          const gBadge = gCode === 'M'
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]">Male</span>'
+            : gCode === 'F'
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff]">Female</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fffbeb] text-[#b45309] border border-[#fde68a]">Other</span>';
+          const statusBadge = isDel === 1
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff1f2] text-[#be123c] border border-[#fecdd3]">Deleted</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]">Active</span>';
+          const stName = partLabelMap.get(partNo) || `Part ${partNo}`;
+          return `<tr class="hover:bg-[#f8fafc] transition ${isDel === 1 ? 'bg-[#fff1f2]/35' : ''}">
+            <td class="py-2 px-2.5 whitespace-nowrap"><button type="button" data-jump-part="${partNo}" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#047857] border border-[#a7f3d0] cursor-pointer transition" title="Open Part ${partNo} full voter list">Part ${partNo}</button></td>
+            <td class="py-2 px-2.5 font-mono text-[11px] font-semibold text-[#0f172a] whitespace-nowrap">${escapeHtml(epic || '—')}</td>
+            <td class="py-2 px-2.5 font-semibold text-[#0f172a]">${escapeHtml(name || '—')}</td>
+            <td class="py-2 px-2.5 text-[#334155] max-w-[220px] truncate" title="${escapeHtml(stName)}">${escapeHtml(stName)}</td>
+            <td class="py-2 px-2.5 text-[#334155] whitespace-nowrap">${escapeHtml(houseNo || '—')}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums text-[#0f172a]">${age ?? '—'}</td>
+            <td class="py-2 px-2.5 whitespace-nowrap">${gBadge}</td>
+            <td class="py-2 px-2.5 whitespace-nowrap">${statusBadge}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      if (pagBar) {
+        pagBar.classList.toggle('hidden', totalMatched === 0);
+        if (pageInfoEl) {
+          const endIdx = Math.min(start + slice.length, totalMatched);
+          pageInfoEl.textContent = `Rows ${fmt(start + 1)}–${fmt(endIdx)} of ${fmt(totalMatched)} • Page ${state.voterPage} of ${totalPages}`;
+        }
+        const pf = document.getElementById('btnVoterPageFirst');
+        const pp = document.getElementById('btnVoterPagePrev');
+        const pn = document.getElementById('btnVoterPageNext');
+        const pl = document.getElementById('btnVoterPageLast');
+        if (pf) pf.disabled = state.voterPage <= 1;
+        if (pp) pp.disabled = state.voterPage <= 1;
+        if (pn) pn.disabled = state.voterPage >= totalPages;
+        if (pl) pl.disabled = state.voterPage >= totalPages;
+      }
+    }
+
     function renderVotersTab() {
       populateVoterPartSelect();
+      if (state.allPartsMode) {
+        renderAllPartsSearchTable();
+        return;
+      }
       if (state.voterCache[state.voterPartNo]) {
         renderVotersTable();
       } else if (!state.voterLoading) {
@@ -1423,6 +1624,14 @@
     }
 
     function renderVotersTable() {
+      if (state.allPartsMode) {
+        renderAllPartsSearchTable();
+        return;
+      }
+      const th1 = document.getElementById('thVoterCol1');
+      const th4 = document.getElementById('thVoterCol4');
+      if (th1) th1.textContent = '#';
+      if (th4) th4.textContent = 'Relation / బంధువు';
       const partNos = getSortedPartNos();
       const idx = partNos.indexOf(state.voterPartNo);
       const totalParts = partNos.length;
@@ -1984,6 +2193,20 @@
       document.getElementById('btnVoterPagePrev').addEventListener('click', () => { state.voterPage = Math.max(1, state.voterPage - 1); renderVotersTable(); });
       document.getElementById('btnVoterPageNext').addEventListener('click', () => { state.voterPage += 1; renderVotersTable(); });
       document.getElementById('btnVoterPageLast').addEventListener('click', () => { state.voterPage = 999999; renderVotersTable(); });
+      document.getElementById('btnToggleAllPartsSearch').addEventListener('click', () => setAllPartsMode(!state.allPartsMode));
+      document.getElementById('btnExitAllParts').addEventListener('click', () => setAllPartsMode(false));
+      document.getElementById('voterTableBody').addEventListener('click', e => {
+        const btn = e.target.closest('[data-jump-part]');
+        if (!btn) return;
+        const pNo = Number(btn.dataset.jumpPart);
+        if (!pNo) return;
+        state.voterSearch = '';
+        voterSearchEl.value = '';
+        btnClearSearch.classList.add('hidden');
+        setAllPartsMode(false);
+        loadPartVoters(pNo);
+        showToast(`Opened Part ${pNo} voter list`);
+      });
 
       switchTab(getSavedTab());
     }
