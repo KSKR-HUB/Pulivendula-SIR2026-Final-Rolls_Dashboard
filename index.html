@@ -1373,12 +1373,13 @@
       const sel = document.getElementById('voterPartSelect');
       if (!sel) return;
       const sorted = [...state.parts].sort((a, b) => a.partNo - b.partNo);
-      if (sel.options.length === sorted.length && sel.dataset.count === String(sorted.length)) {
+      const sig = sorted.map(p => `${p.partNo}:${p.label}`).join('|');
+      if (sel.options.length === sorted.length && sel.dataset.sig === sig) {
         sel.value = String(state.voterPartNo);
         return;
       }
       sel.innerHTML = sorted.map(p => `<option value="${p.partNo}">${escapeHtml(p.label)}</option>`).join('');
-      sel.dataset.count = String(sorted.length);
+      sel.dataset.sig = sig;
       const jumpEl = document.getElementById('voterPartJumpInput');
       if (jumpEl && sorted.length) {
         jumpEl.min = String(sorted[0].partNo);
