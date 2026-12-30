@@ -487,13 +487,13 @@
             <h2 class="text-sm sm:text-base font-bold text-[#0f172a]">Polling Booths / Polling Stations Directory <span class="font-medium text-[#475569] text-xs sm:text-sm">/ పోలింగ్ బూత్‌లు / కేంద్రాల జాబితా</span></h2>
             <p class="text-xs text-[#475569]">Search, filter, and inspect every polling booth • ఏదైనా పోలింగ్ బూత్ వివరాలను చూడటానికి క్లిక్ చేయండి</p>
           </div>
-          <span id="stationResultCount" class="text-xs font-medium text-[#475569]">Showing 328 polling booths / stations</span>
+          <span id="stationResultCount" class="text-xs font-medium text-[#475569]">Showing 309 polling booths / stations (309 పోలింగ్ బూత్‌లు)</span>
         </div>
 
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-md">
             <i data-lucide="search" class="w-4 h-4 text-[#64748b] absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="stationSearch" type="text" placeholder="Search Polling Booth / Station # or Telugu name (e.g. పిడుగురాళ్ల, దాచేపల్లి, 107)..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-[#fcfbf8] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
+            <input id="stationSearch" type="text" placeholder="Search Polling Booth / Station # or name (ఉదా: పులివెందుల, పైడిపాలెం, 107)..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-[#fcfbf8] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -827,17 +827,17 @@
 
     function renderKpis(agg, animate = false) {
       document.getElementById('kpiTotal').textContent = fmt(agg.totalActive);
-      document.getElementById('kpiTotalSub').textContent = `${pct(agg.totalActive, agg.grossRoll)} of gross roll • excludes deleted`;
+      document.getElementById('kpiTotalSub').textContent = `${pct(agg.totalActive, agg.grossRoll)} of gross roll • excludes deleted (తొలగింపులు మినహా)`;
       document.getElementById('kpiActive').textContent = fmt(agg.grossRoll);
-      document.getElementById('kpiActiveSub').textContent = `${fmt(agg.totalActive)} eligible + ${fmt(agg.totalDel)} del`;
+      document.getElementById('kpiActiveSub').textContent = `${fmt(agg.totalActive)} eligible (అర్హులు) + ${fmt(agg.totalDel)} del (తొలగింపు)`;
       document.getElementById('kpiMale').textContent = fmt(agg.totalMale);
-      document.getElementById('kpiMaleSub').textContent = `${pct(agg.totalMale, agg.totalActive)} • ♂ ${fmt(agg.delGen[0])} del`;
+      document.getElementById('kpiMaleSub').textContent = `${pct(agg.totalMale, agg.totalActive)} • ♂ ${fmt(agg.delGen[0])} del (తొలగింపు)`;
       document.getElementById('kpiFemale').textContent = fmt(agg.totalFemale);
       document.getElementById('kpiFemaleSub').textContent = `${pct(agg.totalFemale, agg.totalActive)} • ${fmt(agg.sexRatio)} F/1k M • ♀ ${fmt(agg.delGen[1])} del`;
       document.getElementById('kpiDeleted').textContent = fmt(agg.totalDel);
-      document.getElementById('kpiDeletedSub').textContent = `${pct(agg.totalDel, agg.grossRoll)} of gross • ♂ ${fmt(agg.delGen[0])} · ♀ ${fmt(agg.delGen[1])}`;
+      document.getElementById('kpiDeletedSub').textContent = `${pct(agg.totalDel, agg.grossRoll)} of gross (మొత్తంలో) • ♂ ${fmt(agg.delGen[0])} · ♀ ${fmt(agg.delGen[1])}`;
       document.getElementById('kpiParts').textContent = fmt(state.parts.length);
-      document.getElementById('kpiPartsSub').textContent = `Avg ${fmt(agg.avgBooth)} eligible / booth • ${fmt(agg.totalOther)} Other`;
+      document.getElementById('kpiPartsSub').textContent = `Avg (సగటు) ${fmt(agg.avgBooth)} / booth • ${fmt(agg.totalOther)} Other (ఇతర)`;
       document.getElementById('tabPartCount').textContent = state.parts.length;
       document.getElementById('lastUpdatedLabel').textContent = `${state.parts.length} Polling Booths / Stations (పోలింగ్ బూత్‌లు)`;
       document.getElementById('sourceLabel').textContent = state.sourceName;
