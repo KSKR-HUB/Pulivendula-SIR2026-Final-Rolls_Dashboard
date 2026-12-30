@@ -148,7 +148,7 @@
           <div class="flex items-center gap-2 text-xs text-teal-100 mt-0.5 flex-wrap">
             <span id="sourceBadge" class="inline-flex items-center gap-1.5 text-emerald-200 font-medium">
               <span class="w-2 h-2 rounded-full bg-emerald-300 inline-block shadow-[0_0_6px_#6ee7b7]"></span>
-              <span id="sourceLabel">Live Electoral Roll</span>
+              <span id="sourceLabel">Live Electoral Roll (లైవ్ ఓటర్ల జాబితా)</span>
             </span>
             <span class="text-[#cbd5e1]">•</span>
             <span id="dirtyBadge" class="hidden text-[#a86a1f] font-semibold">0 live edits</span>
@@ -244,8 +244,8 @@
               <p class="text-xs text-[#475569]">Registered voters across age cohorts • వయస్సు శ్రేణుల వారీగా ఓటర్ల విభజన</p>
             </div>
             <div class="inline-flex rounded-lg bg-[#f1f5f9] p-0.5 text-xs font-medium border border-[#e2e8f0]">
-              <button id="btnAgeGrouped" type="button" class="px-2.5 py-1 rounded-md bg-white text-[#047857] shadow-xs cursor-pointer">Grouped</button>
-              <button id="btnAgeStacked" type="button" class="px-2.5 py-1 rounded-md text-[#475569] hover:text-[#0f172a] cursor-pointer">Stacked</button>
+              <button id="btnAgeGrouped" type="button" class="px-2.5 py-1 rounded-md bg-white text-[#047857] shadow-xs cursor-pointer">Grouped / విడివిడిగా</button>
+              <button id="btnAgeStacked" type="button" class="px-2.5 py-1 rounded-md text-[#475569] hover:text-[#0f172a] cursor-pointer">Stacked / కలిపి</button>
             </div>
           </div>
           <div class="relative h-72">
@@ -312,7 +312,7 @@
                   <th class="py-2 px-2 text-right font-semibold">46-55</th>
                   <th class="py-2 px-2 text-right font-semibold">56-65</th>
                   <th class="py-2 px-2 text-right font-semibold">&gt;66</th>
-                  <th class="py-2 px-2 text-right font-semibold">Unknown</th>
+                  <th class="py-2 px-2 text-right font-semibold">Unknown / తెలియనివి</th>
                   <th class="py-2 px-2.5 text-right font-bold text-[#0f172a]">Total / మొత్తం</th>
                 </tr>
               </thead>
@@ -334,7 +334,7 @@
                   <th class="py-2 px-2 text-right font-semibold">46-55</th>
                   <th class="py-2 px-2 text-right font-semibold">56-65</th>
                   <th class="py-2 px-2 text-right font-semibold">&gt;66</th>
-                  <th class="py-2 px-2 text-right font-semibold">Unknown</th>
+                  <th class="py-2 px-2 text-right font-semibold">Unknown / తెలియనివి</th>
                   <th class="py-2 px-2.5 text-right font-bold text-[#0f172a]">Total / మొత్తం</th>
                 </tr>
               </thead>
@@ -353,23 +353,24 @@
           <div>
             <h2 class="text-sm sm:text-base font-bold text-[#0f172a]">Part / Polling Station Voters List <span class="font-medium text-[#475569] text-xs sm:text-sm">/ బూత్ వారీ ఓటర్ల జాబితా</span></h2>
             <p class="text-xs text-[#475569]">Browse all voters for any polling station • Search by EPIC No., Name, or House No. &amp; sort by gender</p>
+            <p class="text-[11px] text-[#64748b]">ఏదైనా పోలింగ్ బూత్ ఓటర్లను చూడండి • EPIC నం., పేరు లేదా ఇంటి నం.తో వెతకండి &amp; లింగ వారీగా క్రమబద్ధీకరించండి</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnToggleAllPartsSearch" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1d4ed8] border border-[#bfdbfe] cursor-pointer transition">Search Across All Parts</button>
+            <button id="btnToggleAllPartsSearch" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1d4ed8] border border-[#bfdbfe] cursor-pointer transition">Search Across All Parts / అన్ని బూత్‌లలో వెతకండి</button>
             <div id="voterPartButtons" class="flex flex-wrap items-center gap-1.5">
-              <button id="btnVoterPartFirst" type="button" title="First Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">⟪ First</button>
-              <button id="btnVoterPartPrev" type="button" title="Previous Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">‹ Back</button>
-              <span id="voterPartPosLabel" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] tabular-nums">Part 1 / —</span>
-              <button id="btnVoterPartNext" type="button" title="Next Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next ›</button>
-              <button id="btnVoterPartLast" type="button" title="Last Part" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Last ⟫</button>
+              <button id="btnVoterPartFirst" type="button" title="First Part / మొదటి బూత్" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">⟪ First / మొదటిది</button>
+              <button id="btnVoterPartPrev" type="button" title="Previous Part / మునుపటి బూత్" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">‹ Back / వెనుకకు</button>
+              <span id="voterPartPosLabel" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] tabular-nums">Part 1 / బూత్ 1</span>
+              <button id="btnVoterPartNext" type="button" title="Next Part / తదుపరి బూత్" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next / తదుపరి ›</button>
+              <button id="btnVoterPartLast" type="button" title="Last Part / చివరి బూత్" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Last / చివరిది ⟫</button>
             </div>
           </div>
         </div>
 
         <!-- All-Parts Mode Banner (hidden in default per-part mode) -->
         <div id="allPartsBanner" class="hidden flex flex-wrap items-center justify-between gap-2 bg-[#eff6ff] border border-[#bfdbfe] text-[#1e40af] px-3.5 py-2.5 rounded-xl text-xs">
-          <span><strong>Constituency-Wide Search Active</strong> — Search EPIC No., Voter Name, or House No. across all polling stations. Click any <strong>Part #</strong> badge in results to open that booth's full voter list.</span>
-          <button id="btnExitAllParts" type="button" class="px-2.5 py-1 rounded-lg font-semibold bg-white hover:bg-[#dbeafe] text-[#1d4ed8] border border-[#93c5fd] cursor-pointer transition shrink-0">← Back to Part View</button>
+          <span><strong>Constituency-Wide Search Active (నియోజకవర్గ వ్యాప్త శోధన)</strong> — Search EPIC No., Voter Name, or House No. across all polling stations. Click any <strong>Part #</strong> badge to open that booth's full voter list.<span class="block text-[11px] opacity-90 mt-0.5">అన్ని పోలింగ్ బూత్‌లలో EPIC నం., పేరు లేదా ఇంటి నం.తో వెతకండి. పూర్తి బూత్ జాబితా చూడటానికి <strong>Part #</strong> పై క్లిక్ చేయండి.</span></span>
+          <button id="btnExitAllParts" type="button" class="px-2.5 py-1 rounded-lg font-semibold bg-white hover:bg-[#dbeafe] text-[#1d4ed8] border border-[#93c5fd] cursor-pointer transition shrink-0">← Back to Part View / బూత్ జాబితాకు</button>
         </div>
 
         <!-- Part Selector & Direct Jump -->
@@ -378,11 +379,11 @@
             <label for="voterPartSelect" class="block text-[11px] font-semibold text-[#475569] mb-1">Select Polling Station / పోలింగ్ బూత్ ఎంచుకోండి</label>
             <select id="voterPartSelect" class="w-full px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 cursor-pointer"></select>
           </div>
-          <div class="sm:w-52 shrink-0">
+          <div class="sm:w-56 shrink-0">
             <label for="voterPartJumpInput" class="block text-[11px] font-semibold text-[#475569] mb-1">Jump to Part # / బూత్ నం.</label>
             <div class="flex items-center gap-1.5">
-              <input id="voterPartJumpInput" type="number" min="1" placeholder="Part #" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] tabular-nums focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
-              <button id="btnVoterPartJump" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#059669] hover:bg-[#047857] text-white transition cursor-pointer shrink-0">Go</button>
+              <input id="voterPartJumpInput" type="number" min="1" placeholder="Part # / బూత్ నం." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] tabular-nums focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
+              <button id="btnVoterPartJump" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#059669] hover:bg-[#047857] text-white transition cursor-pointer shrink-0">Go / వెళ్ళు</button>
             </div>
           </div>
         </div>
@@ -394,52 +395,52 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           <div class="md:col-span-5 relative">
             <input id="voterSearchInput" type="text" autocomplete="off" placeholder="Search by EPIC No., Voter Name, or House No. (EPIC / పేరు / ఇంటి నం.)..." class="w-full pl-3.5 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
-            <button id="btnClearVoterSearch" type="button" title="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-xs font-bold text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0] cursor-pointer">×</button>
+            <button id="btnClearVoterSearch" type="button" title="Clear search / శోధన తొలగించు" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-xs font-bold text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0] cursor-pointer">×</button>
           </div>
           <div class="md:col-span-2">
             <select id="voterSearchField" class="w-full px-2.5 py-2 text-xs rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer">
-              <option value="all">Search: All Fields</option>
-              <option value="epic">Search: EPIC No.</option>
-              <option value="name">Search: Voter Name</option>
-              <option value="house">Search: House No.</option>
+              <option value="all">Search: All Fields (అన్నీ)</option>
+              <option value="epic">Search: EPIC No. (EPIC నం.)</option>
+              <option value="name">Search: Voter Name (పేరు)</option>
+              <option value="house">Search: House No. (ఇంటి నం.)</option>
             </select>
           </div>
           <div class="md:col-span-2">
             <select id="voterSortSelect" class="w-full px-2.5 py-2 text-xs rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer">
-              <option value="slAsc">Sort: Serial Order</option>
-              <option value="genderMF">Sort: Gender (Male → Female)</option>
-              <option value="genderFM">Sort: Gender (Female → Male)</option>
-              <option value="ageAsc">Sort: Age (Youngest ↑)</option>
-              <option value="ageDesc">Sort: Age (Oldest ↓)</option>
-              <option value="nameAsc">Sort: Name (A → Z)</option>
-              <option value="houseAsc">Sort: House No.</option>
+              <option value="slAsc">Sort: Serial Order (వరుస క్రమం)</option>
+              <option value="genderMF">Sort: Gender (పు → స్త్రీ)</option>
+              <option value="genderFM">Sort: Gender (స్త్రీ → పు)</option>
+              <option value="ageAsc">Sort: Age Youngest ↑ (తక్కువ వయస్సు)</option>
+              <option value="ageDesc">Sort: Age Oldest ↓ (ఎక్కువ వయస్సు)</option>
+              <option value="nameAsc">Sort: Name A → Z (పేరు క్రమం)</option>
+              <option value="houseAsc">Sort: House No. (ఇంటి నం.)</option>
             </select>
           </div>
           <div class="md:col-span-3 flex gap-2">
             <select id="voterGenderFilter" class="w-1/2 px-2.5 py-2 text-xs rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer">
-              <option value="all">All Genders</option>
+              <option value="all">All Genders (అన్ని లింగాలు)</option>
               <option value="M">Male (పురుషులు)</option>
               <option value="F">Female (స్త్రీలు)</option>
               <option value="O">Other (ఇతరులు)</option>
             </select>
             <select id="voterStatusFilter" class="w-1/2 px-2.5 py-2 text-xs rounded-xl border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer">
-              <option value="all">All Status</option>
-              <option value="active">Active Only</option>
-              <option value="deleted">Deleted Only</option>
+              <option value="all">All Status (అన్ని స్థితులు)</option>
+              <option value="active">Active Only (క్రియాశీల)</option>
+              <option value="deleted">Deleted Only (తొలగింపు)</option>
             </select>
           </div>
         </div>
 
         <!-- Result Count -->
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
-          <span id="voterResultCount" class="font-medium">Loading voters...</span>
+          <span id="voterResultCount" class="font-medium">Loading voters... / ఓటర్ల జాబితా లోడ్ అవుతోంది...</span>
           <div class="flex items-center gap-2">
-            <label for="voterPageSize" class="text-[11px]">Rows:</label>
+            <label for="voterPageSize" class="text-[11px]">Rows / వరుసలు:</label>
             <select id="voterPageSize" class="px-2 py-1 text-xs rounded-lg border border-[#cbd5e1] bg-white cursor-pointer">
-              <option value="50">50 / page</option>
-              <option value="100" selected>100 / page</option>
-              <option value="250">250 / page</option>
-              <option value="0">Show All</option>
+              <option value="50">50 / page (పేజీకి)</option>
+              <option value="100" selected>100 / page (పేజీకి)</option>
+              <option value="250">250 / page (పేజీకి)</option>
+              <option value="0">Show All (అన్నీ చూపు)</option>
             </select>
           </div>
         </div>
@@ -450,13 +451,13 @@
             <thead class="bg-[#f1f5f9] text-[#334155] border-b border-[#cbd5e1]">
               <tr>
                 <th id="thVoterCol1" class="py-2.5 px-2.5 font-bold w-14 whitespace-nowrap">#</th>
-                <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">EPIC No.</th>
+                <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">EPIC No. / ఓటరు కార్డు</th>
                 <th class="py-2.5 px-2.5 font-bold">Voter Name / ఓటరు పేరు</th>
                 <th id="thVoterCol4" class="py-2.5 px-2.5 font-bold">Relation / బంధువు</th>
                 <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">House No. / ఇంటి నం.</th>
-                <th class="py-2.5 px-2.5 font-bold text-right w-14">Age</th>
+                <th class="py-2.5 px-2.5 font-bold text-right w-20 whitespace-nowrap">Age / వయస్సు</th>
                 <th id="thVoterGender" title="Click to toggle Gender sort" class="py-2.5 px-2.5 font-bold cursor-pointer select-none hover:text-[#059669] whitespace-nowrap">Gender / లింగం ⇅</th>
-                <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Status</th>
+                <th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Status / స్థితి</th>
               </tr>
             </thead>
             <tbody id="voterTableBody" class="divide-y divide-[#e2e8f0] bg-white"></tbody>
@@ -466,11 +467,11 @@
         <!-- Table Pagination Controls -->
         <div id="voterPaginationBar" class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
           <span id="voterPageInfo" class="text-[#475569] tabular-nums"></span>
-          <div class="flex items-center gap-1.5">
-            <button id="btnVoterPageFirst" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">⟪ First</button>
-            <button id="btnVoterPagePrev" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">‹ Back</button>
-            <button id="btnVoterPageNext" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next ›</button>
-            <button id="btnVoterPageLast" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Last ⟫</button>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btnVoterPageFirst" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">⟪ First / మొదటిది</button>
+            <button id="btnVoterPagePrev" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">‹ Back / వెనుకకు</button>
+            <button id="btnVoterPageNext" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Next / తదుపరి ›</button>
+            <button id="btnVoterPageLast" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border border-[#cbd5e1] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition">Last / చివరిది ⟫</button>
           </div>
         </div>
       </div>
@@ -492,7 +493,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-md">
             <i data-lucide="search" class="w-4 h-4 text-[#64748b] absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="stationSearch" type="text" placeholder="Search Polling Booth / Station # or Telugu name (e.g. PAIDIPALEM, PULIVENDLA, 107)..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-[#fcfbf8] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
+            <input id="stationSearch" type="text" placeholder="Search Polling Booth / Station # or Telugu name (e.g. పిడుగురాళ్ల, దాచేపల్లి, 107)..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-[#fcfbf8] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -506,12 +507,12 @@
             </select>
 
             <select id="stationSort" class="text-xs font-medium px-3 py-2 rounded-xl border border-[#cbd5e1] bg-white focus:outline-none focus:border-[#059669] cursor-pointer">
-              <option value="partAsc">Sort: Booth / Part # (1 → 309)</option>
-              <option value="totalDesc">Sort: Total Voters (High → Low)</option>
-              <option value="totalAsc">Sort: Total Voters (Low → High)</option>
-              <option value="delDesc">Sort: Deleted Count (High → Low)</option>
-              <option value="delRateDesc">Sort: Deletion % (High → Low)</option>
-              <option value="sexRatioDesc">Sort: Sex Ratio (High → Low)</option>
+              <option value="partAsc">Sort: Booth / Part # (బూత్ నం. 1 → 309)</option>
+              <option value="totalDesc">Sort: Total Voters High → Low (ఎక్కువ ఓటర్లు)</option>
+              <option value="totalAsc">Sort: Total Voters Low → High (తక్కువ ఓటర్లు)</option>
+              <option value="delDesc">Sort: Deleted Count High → Low (ఎక్కువ తొలగింపులు)</option>
+              <option value="delRateDesc">Sort: Deletion % High → Low (తొలగింపు %)</option>
+              <option value="sexRatioDesc">Sort: Sex Ratio High → Low (లింగ నిష్పత్తి)</option>
             </select>
           </div>
         </div>
@@ -520,17 +521,17 @@
           <table class="w-full text-xs text-left border-collapse">
             <thead>
               <tr class="bg-[#f8fafc] text-[#334155] border-b border-[#e2e8f0]">
-                <th class="py-2.5 px-3 font-semibold w-16">Booth / Part</th>
+                <th class="py-2.5 px-3 font-semibold w-20">Booth / బూత్</th>
                 <th class="py-2.5 px-3 font-semibold min-w-[200px]">Polling Booth / Station (పోలింగ్ బూత్)</th>
                 <th class="py-2.5 px-2.5 text-right font-semibold text-[#059669]">Male (పు)</th>
                 <th class="py-2.5 px-2.5 text-right font-semibold text-[#6d28d9]">Female (స్త్రీ)</th>
-                <th class="py-2.5 px-2.5 text-right font-semibold">Other</th>
-                <th class="py-2.5 px-2.5 text-right font-semibold text-[#e11d48]">Deleted (♂/♀)</th>
-                <th class="py-2.5 px-2.5 text-right font-semibold">Del %</th>
-                <th class="py-2.5 px-2.5 text-right font-bold text-[#047857]" title="Active eligible voters (excludes deleted)">Booth Total</th>
-                <th class="py-2.5 px-2.5 text-right font-semibold text-[#475569]" title="Active + Deleted combined">Gross Roll</th>
-                <th class="py-2.5 px-2.5 text-right font-semibold">Sex Ratio</th>
-                <th class="py-2.5 px-3 text-right font-semibold">Action</th>
+                <th class="py-2.5 px-2.5 text-right font-semibold">Other (ఇతర)</th>
+                <th class="py-2.5 px-2.5 text-right font-semibold text-[#e11d48]">Deleted / తొలగింపు (♂/♀)</th>
+                <th class="py-2.5 px-2.5 text-right font-semibold">Del % / తొలగింపు %</th>
+                <th class="py-2.5 px-2.5 text-right font-bold text-[#047857]" title="Active eligible voters (excludes deleted)">Booth Total (అర్హులు)</th>
+                <th class="py-2.5 px-2.5 text-right font-semibold text-[#475569]" title="Active + Deleted combined">Gross Roll (మొత్తం)</th>
+                <th class="py-2.5 px-2.5 text-right font-semibold">Sex Ratio (నిష్పత్తి)</th>
+                <th class="py-2.5 px-3 text-right font-semibold">Action / వివరాలు</th>
               </tr>
             </thead>
             <tbody id="stationsTableBody" class="divide-y divide-[#e2e8f0] tabular-nums"></tbody>
@@ -541,13 +542,13 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <span id="stationPageInfo" class="text-xs text-[#475569]">Page 1 of 14</span>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button id="btnStationFirst" type="button" title="First page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">«</button>
-            <button id="btnStationPrev" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Previous</button>
+            <button id="btnStationFirst" type="button" title="First page / మొదటి పేజీ" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">«</button>
+            <button id="btnStationPrev" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Previous / వెనుకకు</button>
             <label class="inline-flex items-center gap-1.5 text-xs text-[#475569] pl-1">
-              <span>Jump:</span>
+              <span>Jump / వెళ్ళు:</span>
               <select id="stationPageSelect" aria-label="Jump to polling booths page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer"></select>
             </label>
-            <button id="btnStationNext" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Next</button>
+            <button id="btnStationNext" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Next / తదుపరి</button>
             <button id="btnStationLast" type="button" title="Last page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">»</button>
           </div>
         </div>
@@ -585,7 +586,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-md">
             <i data-lucide="search" class="w-4 h-4 text-[#64748b] absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="editorSearch" type="text" placeholder="Jump to Polling Booth / Part # or station name..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-[#fcfbf8] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
+            <input id="editorSearch" type="text" placeholder="Jump to Polling Booth / Part # or station name (బూత్ నం. లేదా పేరు వెతకండి)..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-[#cbd5e1] bg-[#fcfbf8] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15" />
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-xs text-[#475569] font-medium">Column Group / విభాగం:</span>
@@ -608,13 +609,13 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <span id="editorPageInfo" class="text-xs text-[#475569]">Page 1 of 17</span>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button id="btnEditorFirst" type="button" title="First page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">«</button>
-            <button id="btnEditorPrev" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Previous</button>
+            <button id="btnEditorFirst" type="button" title="First page / మొదటి పేజీ" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">«</button>
+            <button id="btnEditorPrev" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Previous / వెనుకకు</button>
             <label class="inline-flex items-center gap-1.5 text-xs text-[#475569] pl-1">
-              <span>Jump:</span>
+              <span>Jump / వెళ్ళు:</span>
               <select id="editorPageSelect" aria-label="Jump to live editor page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white text-[#0f172a] focus:outline-none focus:border-[#059669] cursor-pointer"></select>
             </label>
-            <button id="btnEditorNext" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Next</button>
+            <button id="btnEditorNext" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">Next / తదుపరి</button>
             <button id="btnEditorLast" type="button" title="Last page" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#f1f5f9] disabled:opacity-40 cursor-pointer">»</button>
           </div>
         </div>
@@ -651,7 +652,7 @@
         <span id="boothDelDetail" class="text-xs text-[#475569]"></span>
         <button id="btnEditThisBooth" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#059669] hover:bg-[#185137] text-white transition cursor-pointer">
           <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-          <span>Edit Metrics in Master Editor</span>
+          <span>Edit Metrics in Master Editor / మాస్టర్ ఎడిటర్‌లో మార్చండి</span>
         </button>
       </div>
     </div>
@@ -698,7 +699,7 @@
 
     const state = {
       parts: INITIAL_RAW_PARTS.map(rawToPartObj),
-      sourceName: 'Live Electoral Roll',
+      sourceName: 'Live Electoral Roll (లైవ్ ఓటర్ల జాబితా)',
       dirtyCells: new Set(),
       activeTab: 'overview',
       ageChartMode: 'grouped',
@@ -843,7 +844,7 @@
 
       const dirtyEl = document.getElementById('dirtyBadge');
       if (state.dirtyCells.size > 0) {
-        dirtyEl.textContent = `${state.dirtyCells.size} live edit${state.dirtyCells.size > 1 ? 's' : ''}`;
+        dirtyEl.textContent = `${state.dirtyCells.size} live edit${state.dirtyCells.size > 1 ? 's' : ''} (మార్పులు)`;
         dirtyEl.classList.remove('hidden');
       } else {
         dirtyEl.classList.add('hidden');
@@ -997,7 +998,7 @@
       });
 
       // 4. Booth Size Distribution
-      document.getElementById('boothRangePill').textContent = `Min ${fmt(agg.minBooth)} • Max ${fmt(agg.maxBooth)}`;
+      document.getElementById('boothRangePill').textContent = `Min (కనిష్టం) ${fmt(agg.minBooth)} • Max (గరిష్టం) ${fmt(agg.maxBooth)}`;
       const ctxDist = document.getElementById('chartBoothDist').getContext('2d');
       if (charts.boothDist) charts.boothDist.destroy();
       charts.boothDist = new Chart(ctxDist, {
@@ -1047,9 +1048,9 @@
         </tr>` +
         `<tr class="text-[#475569]">
           <td class="py-2 px-2.5 whitespace-nowrap">↳ Deleted by Gender (లింగ వారీగా)</td>
-          <td colspan="2" class="py-2 px-2 text-right">♂ Male: <strong>${fmt(agg.delGen[0])}</strong></td>
-          <td colspan="2" class="py-2 px-2 text-right">♀ Female: <strong>${fmt(agg.delGen[1])}</strong></td>
-          <td colspan="2" class="py-2 px-2 text-right">⚧ Other: <strong>${fmt(agg.delGen[2])}</strong></td>
+          <td colspan="2" class="py-2 px-2 text-right">♂ Male (పు): <strong>${fmt(agg.delGen[0])}</strong></td>
+          <td colspan="2" class="py-2 px-2 text-right">♀ Female (స్త్రీ): <strong>${fmt(agg.delGen[1])}</strong></td>
+          <td colspan="2" class="py-2 px-2 text-right">⚧ Other (ఇతర): <strong>${fmt(agg.delGen[2])}</strong></td>
           <td class="py-2 px-2.5 text-right font-semibold">${pct(agg.totalDel, agg.grossRoll)}</td>
         </tr>` +
         rowHtml('<span class="text-[#0f172a] font-bold">📋 Gross Roll (Active + Deleted / మొత్తం జాబితా)</span>', agg.grossAge, agg.grossRoll, 'bg-[#f1f5f9] font-bold text-[#0f172a]');
@@ -1091,8 +1092,8 @@
       const start = (state.stationPage - 1) * state.stationPageSize;
       const pageItems = filtered.slice(start, start + state.stationPageSize);
 
-      document.getElementById('stationResultCount').textContent = `Showing ${filtered.length} of ${state.parts.length} polling booths / stations`;
-      document.getElementById('stationPageInfo').textContent = `Page ${state.stationPage} of ${totalPages}`;
+      document.getElementById('stationResultCount').textContent = `Showing ${filtered.length} of ${state.parts.length} polling booths / stations (${state.parts.length} లో ${filtered.length} బూత్‌లు)`;
+      document.getElementById('stationPageInfo').textContent = `Page ${state.stationPage} of ${totalPages} (పేజీ ${state.stationPage} / ${totalPages})`;
       document.getElementById('btnStationFirst').disabled = state.stationPage <= 1;
       document.getElementById('btnStationPrev').disabled = state.stationPage <= 1;
       document.getElementById('btnStationNext').disabled = state.stationPage >= totalPages;
@@ -1114,7 +1115,7 @@
 
       const tbody = document.getElementById('stationsTableBody');
       if (pageItems.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-[#64748b]">No polling booths / stations match your filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-[#64748b]">No polling booths / stations match your filter. / మీ ఫిల్టర్‌కు సరిపోలే పోలింగ్ బూత్‌లు లేవు.</td></tr>`;
       } else {
         tbody.innerHTML = pageItems.map(({ part, metrics }) => {
           const delBadge = metrics.delRate >= 5
@@ -1132,7 +1133,7 @@
             <td class="py-2.5 px-2.5 text-right text-[#475569] font-medium">${fmt(metrics.grossRoll)}</td>
             <td class="py-2.5 px-2.5 text-right text-[#334155]">${fmt(metrics.sexRatio)}</td>
             <td class="py-2.5 px-3 text-right">
-              <button type="button" data-inspect-part="${part.partNo}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#f1f5f9] hover:bg-[#ecfdf5] hover:text-[#047857] text-[#334155] transition cursor-pointer">Inspect</button>
+              <button type="button" data-inspect-part="${part.partNo}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#f1f5f9] hover:bg-[#ecfdf5] hover:text-[#047857] text-[#334155] transition cursor-pointer whitespace-nowrap">Inspect / చూడు</button>
             </td>
           </tr>`;
         }).join('');
@@ -1212,7 +1213,7 @@
       const start = (state.editorPage - 1) * state.editorPageSize;
       const pageItems = filtered.slice(start, start + state.editorPageSize);
 
-      document.getElementById('editorPageInfo').textContent = `Page ${state.editorPage} of ${totalPages} (${filtered.length} booths / parts)`;
+      document.getElementById('editorPageInfo').textContent = `Page ${state.editorPage} of ${totalPages} (పేజీ ${state.editorPage} / ${totalPages} • ${filtered.length} booths / బూత్‌లు)`;
       document.getElementById('btnEditorFirst').disabled = state.editorPage <= 1;
       document.getElementById('btnEditorPrev').disabled = state.editorPage <= 1;
       document.getElementById('btnEditorNext').disabled = state.editorPage >= totalPages;
@@ -1233,15 +1234,15 @@
       const grp = state.editorGroup;
 
       if (grp === 'male' || grp === 'female' || grp === 'other') {
-        const prefix = grp === 'male' ? '♂ Male' : grp === 'female' ? '♀ Female' : '⚧ Other';
+        const prefix = grp === 'male' ? '♂ Male (పు)' : grp === 'female' ? '♀ Female (స్త్రీ)' : '⚧ Other (ఇతర)';
         const fieldKey = grp === 'male' ? 'm' : grp === 'female' ? 'f' : 'o';
         thead.innerHTML = `<tr class="bg-[#f8fafc] text-[#334155] border-b border-[#e2e8f0]">
-          <th class="py-2.5 px-3 font-semibold sticky-col bg-[#f8fafc] min-w-[210px]">Polling Booth / Station</th>
+          <th class="py-2.5 px-3 font-semibold sticky-col bg-[#f8fafc] min-w-[210px]">Polling Booth / Station (పోలింగ్ బూత్)</th>
           ${AGE_SHORT.map(a => `<th class="py-2.5 px-2 text-right font-semibold">${prefix} ${a}</th>`).join('')}
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#047857]">${prefix} Total</th>
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#e11d48]">Deleted</th>
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#047857]" title="Active eligible voters (excludes deleted)">Booth Total</th>
-          <th class="py-2.5 px-2.5 text-right font-semibold text-[#475569]" title="Active + Deleted combined">Gross Roll</th>
+          <th class="py-2.5 px-2.5 text-right font-bold text-[#047857]">${prefix} Total (మొత్తం)</th>
+          <th class="py-2.5 px-2.5 text-right font-bold text-[#e11d48]">Deleted (తొలగింపు)</th>
+          <th class="py-2.5 px-2.5 text-right font-bold text-[#047857]" title="Active eligible voters (excludes deleted)">Booth Total (అర్హులు)</th>
+          <th class="py-2.5 px-2.5 text-right font-semibold text-[#475569]" title="Active + Deleted combined">Gross Roll (మొత్తం)</th>
         </tr>`;
 
         tbody.innerHTML = pageItems.map(p => {
@@ -1266,15 +1267,15 @@
         }).join('');
       } else {
         thead.innerHTML = `<tr class="bg-[#f8fafc] text-[#334155] border-b border-[#e2e8f0]">
-          <th class="py-2.5 px-3 font-semibold sticky-col bg-[#f8fafc] min-w-[200px]">Polling Booth / Station</th>
-          <th class="py-2.5 px-2 text-right font-semibold text-[#059669]">Del ♂</th>
-          <th class="py-2.5 px-2 text-right font-semibold text-[#6d28d9]">Del ♀</th>
-          <th class="py-2.5 px-2 text-right font-semibold text-[#d97706]">Del ⚧</th>
+          <th class="py-2.5 px-3 font-semibold sticky-col bg-[#f8fafc] min-w-[200px]">Polling Booth / Station (పోలింగ్ బూత్)</th>
+          <th class="py-2.5 px-2 text-right font-semibold text-[#059669]">Del ♂ (పు)</th>
+          <th class="py-2.5 px-2 text-right font-semibold text-[#6d28d9]">Del ♀ (స్త్రీ)</th>
+          <th class="py-2.5 px-2 text-right font-semibold text-[#d97706]">Del ⚧ (ఇతర)</th>
           ${AGE_SHORT.slice(0, 5).map(a => `<th class="py-2.5 px-2 text-right font-semibold text-[#e11d48]">Del ${a}</th>`).join('')}
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#e11d48]">Deleted</th>
-          <th class="py-2.5 px-2.5 text-right font-bold text-[#047857]" title="Active eligible voters (excludes deleted)">Booth Total</th>
-          <th class="py-2.5 px-2.5 text-right font-semibold text-[#475569]" title="Active + Deleted combined">Gross Roll</th>
-          <th class="py-2.5 px-2 text-center font-semibold">Check</th>
+          <th class="py-2.5 px-2.5 text-right font-bold text-[#e11d48]">Deleted (తొలగింపు)</th>
+          <th class="py-2.5 px-2.5 text-right font-bold text-[#047857]" title="Active eligible voters (excludes deleted)">Booth Total (అర్హులు)</th>
+          <th class="py-2.5 px-2.5 text-right font-semibold text-[#475569]" title="Active + Deleted combined">Gross Roll (మొత్తం)</th>
+          <th class="py-2.5 px-2 text-center font-semibold">Check (తనిఖీ)</th>
         </tr>`;
 
         tbody.innerHTML = pageItems.map(p => {
@@ -1316,7 +1317,7 @@
       state.selectedPartNo = partNo;
       const c = computePartMetrics(part);
 
-      document.getElementById('boothBadge').textContent = `Polling Booth / Part #${part.partNo}`;
+      document.getElementById('boothBadge').textContent = `Polling Booth / Part #${part.partNo} (పోలింగ్ బూత్ #${part.partNo})`;
       document.getElementById('boothTitle').textContent = part.label;
       document.getElementById('boothKpis').innerHTML = `
         <div class="rounded-xl bg-[#ecfdf5] border border-[#a7f3d0] p-2.5">
@@ -1338,7 +1339,7 @@
       `;
 
       document.getElementById('boothDelDetail').textContent =
-        `Deleted breakdown: ♂ ${fmt(part.delGen[0])} • ♀ ${fmt(part.delGen[1])} • ⚧ ${fmt(part.delGen[2])}`;
+        `Deleted breakdown / తొలగింపుల వివరాలు: ♂ ${fmt(part.delGen[0])} • ♀ ${fmt(part.delGen[1])} • ⚧ ${fmt(part.delGen[2])}`;
 
       const modal = document.getElementById('modalBooth');
       modal.classList.remove('hidden');
@@ -1472,7 +1473,7 @@
       const strip = document.getElementById('voterPartSummaryStrip');
       const banner = document.getElementById('allPartsBanner');
       if (btn) {
-        btn.textContent = state.allPartsMode ? '← Back to Part View' : 'Search Across All Parts';
+        btn.textContent = state.allPartsMode ? '← Back to Part View / బూత్ జాబితాకు' : 'Search Across All Parts / అన్ని బూత్‌లలో వెతకండి';
         btn.classList.toggle('bg-[#1d4ed8]', state.allPartsMode);
         btn.classList.toggle('text-white', state.allPartsMode);
         btn.classList.toggle('border-[#1d4ed8]', state.allPartsMode);
@@ -1507,18 +1508,18 @@
       const pagBar = document.getElementById('voterPaginationBar');
       const th1 = document.getElementById('thVoterCol1');
       const th4 = document.getElementById('thVoterCol4');
-      if (th1) th1.textContent = 'Part #';
-      if (th4) th4.textContent = 'Polling Station / బూత్';
+      if (th1) th1.textContent = 'Part # / బూత్';
+      if (th4) th4.textContent = 'Polling Station / పోలింగ్ బూత్';
       if (!tbody) return;
 
       if (state.allPartsLoading) {
-        if (countEl) countEl.textContent = `Loading constituency search index (${state.allPartsProgress})...`;
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#1d4ed8] font-medium">Loading all-parts search index (${escapeHtml(state.allPartsProgress)})...</td></tr>`;
+        if (countEl) countEl.textContent = `Loading constituency search index (${state.allPartsProgress})... / నియోజకవర్గ శోధన లోడ్ అవుతోంది...`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#1d4ed8] font-medium">Loading all-parts search index (${escapeHtml(state.allPartsProgress)})... / అన్ని బూత్‌ల శోధన లోడ్ అవుతోంది...</td></tr>`;
         if (pagBar) pagBar.classList.add('hidden');
         return;
       }
       if (state.allPartsError) {
-        if (countEl) countEl.textContent = 'Constituency search unavailable';
+        if (countEl) countEl.textContent = 'Constituency search unavailable / నియోజకవర్గ శోధన అందుబాటులో లేదు';
         tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#be123c]">${escapeHtml(state.allPartsError)}</td></tr>`;
         if (pagBar) pagBar.classList.add('hidden');
         return;
@@ -1526,8 +1527,8 @@
       const idxRows = state.allPartsIndex || [];
       const q = state.voterSearch.trim().toLowerCase();
       if (q.length < 2) {
-        if (countEl) countEl.textContent = `Constituency index ready (${fmt(idxRows.length)} voters across ${state.parts.length} parts)`;
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#475569]">Type at least <strong>2 characters</strong> (EPIC No., Voter Name, or House No.) to search across all ${fmt(idxRows.length)} voters.</td></tr>`;
+        if (countEl) countEl.textContent = `Constituency index ready (${fmt(idxRows.length)} voters across ${state.parts.length} parts / ${state.parts.length} బూత్‌లలో ${fmt(idxRows.length)} ఓటర్లు)`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#475569]">Type at least <strong>2 characters</strong> (EPIC No., Voter Name, or House No.) to search across all ${fmt(idxRows.length)} voters.<span class="block text-[11px] text-[#64748b] mt-1">అన్ని ${fmt(idxRows.length)} ఓటర్లలో వెతకడానికి కనీసం <strong>2 అక్షరాలు</strong> (EPIC నం., పేరు లేదా ఇంటి నం.) టైప్ చేయండి.</span></td></tr>`;
         if (pagBar) pagBar.classList.add('hidden');
         return;
       }
@@ -1568,26 +1569,26 @@
       const slice = filtered.slice(start, start + pageSize);
 
       if (countEl) {
-        countEl.textContent = `Found ${fmt(totalMatched)} matching voters across all ${state.parts.length} parts`;
+        countEl.textContent = `Found ${fmt(totalMatched)} matching voters across all ${state.parts.length} parts (అన్ని బూత్‌లలో ${fmt(totalMatched)} ఓటర్లు లభించారు)`;
       }
 
       const partLabelMap = new Map(state.parts.map(p => [p.partNo, p.label.replace(/^Part\s+\d+\s*-\s*/i, '')]));
       if (!slice.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#64748b]">No voters found matching "${escapeHtml(state.voterSearch.trim())}" across all parts.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#64748b]">No voters found matching "${escapeHtml(state.voterSearch.trim())}" across all parts. / అన్ని బూత్‌లలో సరిపోలే ఓటర్లు లేరు.</td></tr>`;
       } else {
         tbody.innerHTML = slice.map(r => {
           const [partNo, epic, name, houseNo, age, gCode, isDel] = r;
           const gBadge = gCode === 'M'
-            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]">Male</span>'
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]">Male (పు)</span>'
             : gCode === 'F'
-            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff]">Female</span>'
-            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fffbeb] text-[#b45309] border border-[#fde68a]">Other</span>';
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff]">Female (స్త్రీ)</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fffbeb] text-[#b45309] border border-[#fde68a]">Other (ఇతర)</span>';
           const statusBadge = isDel === 1
-            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff1f2] text-[#be123c] border border-[#fecdd3]">Deleted</span>'
-            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]">Active</span>';
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff1f2] text-[#be123c] border border-[#fecdd3]">Deleted (తొలగింపు)</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]">Active (క్రియాశీల)</span>';
           const stName = partLabelMap.get(partNo) || `Part ${partNo}`;
           return `<tr class="hover:bg-[#f8fafc] transition ${isDel === 1 ? 'bg-[#fff1f2]/35' : ''}">
-            <td class="py-2 px-2.5 whitespace-nowrap"><button type="button" data-jump-part="${partNo}" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#047857] border border-[#a7f3d0] cursor-pointer transition" title="Open Part ${partNo} full voter list">Part ${partNo}</button></td>
+            <td class="py-2 px-2.5 whitespace-nowrap"><button type="button" data-jump-part="${partNo}" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#047857] border border-[#a7f3d0] cursor-pointer transition" title="Open Part ${partNo} full voter list / బూత్ ${partNo} జాబితా చూడండి">Part ${partNo}</button></td>
             <td class="py-2 px-2.5 font-mono text-[11px] font-semibold text-[#0f172a] whitespace-nowrap">${escapeHtml(epic || '—')}</td>
             <td class="py-2 px-2.5 font-semibold text-[#0f172a]">${escapeHtml(name || '—')}</td>
             <td class="py-2 px-2.5 text-[#334155] max-w-[220px] truncate" title="${escapeHtml(stName)}">${escapeHtml(stName)}</td>
@@ -1603,7 +1604,7 @@
         pagBar.classList.toggle('hidden', totalMatched === 0);
         if (pageInfoEl) {
           const endIdx = Math.min(start + slice.length, totalMatched);
-          pageInfoEl.textContent = `Rows ${fmt(start + 1)}–${fmt(endIdx)} of ${fmt(totalMatched)} • Page ${state.voterPage} of ${totalPages}`;
+          pageInfoEl.textContent = `Rows ${fmt(start + 1)}–${fmt(endIdx)} of ${fmt(totalMatched)} • Page ${state.voterPage} of ${totalPages} (పేజీ ${state.voterPage} / ${totalPages})`;
         }
         const pf = document.getElementById('btnVoterPageFirst');
         const pp = document.getElementById('btnVoterPagePrev');
@@ -1642,7 +1643,7 @@
       const idx = partNos.indexOf(state.voterPartNo);
       const totalParts = partNos.length;
       const posEl = document.getElementById('voterPartPosLabel');
-      if (posEl) posEl.textContent = `Part ${state.voterPartNo} (${idx >= 0 ? idx + 1 : 1} / ${totalParts})`;
+      if (posEl) posEl.textContent = `Part ${state.voterPartNo} / బూత్ ${state.voterPartNo} (${idx >= 0 ? idx + 1 : 1} / ${totalParts})`;
       const bFirst = document.getElementById('btnVoterPartFirst');
       const bPrev = document.getElementById('btnVoterPartPrev');
       const bNext = document.getElementById('btnVoterPartNext');
@@ -1663,23 +1664,23 @@
       if (stripEl && partMeta) {
         const m = computePartMetrics(partMeta);
         stripEl.innerHTML = `
-          <span class="px-2.5 py-1 rounded-lg bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] font-semibold">Active Eligible: ${fmt(m.total)}</span>
-          <span class="px-2.5 py-1 rounded-lg bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-semibold">♂ Male: ${fmt(m.male)}</span>
-          <span class="px-2.5 py-1 rounded-lg bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff] font-semibold">♀ Female: ${fmt(m.female)}</span>
-          ${m.other > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-[#fffbeb] text-[#b45309] border border-[#fde68a] font-semibold">⚧ Other: ${fmt(m.other)}</span>` : ''}
-          <span class="px-2.5 py-1 rounded-lg bg-[#fff1f2] text-[#be123c] border border-[#fecdd3] font-semibold">Deleted: ${fmt(m.delTotal)}</span>
-          <span class="px-2.5 py-1 rounded-lg bg-[#f8fafc] text-[#334155] border border-[#cbd5e1] font-medium">Gross Roll: ${fmt(m.grossRoll)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] font-semibold">Active Eligible (అర్హులు): ${fmt(m.total)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-semibold">♂ Male (పురుషులు): ${fmt(m.male)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff] font-semibold">♀ Female (స్త్రీలు): ${fmt(m.female)}</span>
+          ${m.other > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-[#fffbeb] text-[#b45309] border border-[#fde68a] font-semibold">⚧ Other (ఇతరులు): ${fmt(m.other)}</span>` : ''}
+          <span class="px-2.5 py-1 rounded-lg bg-[#fff1f2] text-[#be123c] border border-[#fecdd3] font-semibold">Deleted (తొలగింపు): ${fmt(m.delTotal)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#f8fafc] text-[#334155] border border-[#cbd5e1] font-medium">Gross Roll (మొత్తం): ${fmt(m.grossRoll)}</span>
         `;
       }
 
       if (state.voterLoading) {
-        if (countEl) countEl.textContent = `Loading Part ${state.voterPartNo} voters...`;
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#475569]">Loading voters for Part ${state.voterPartNo}...</td></tr>`;
+        if (countEl) countEl.textContent = `Loading Part ${state.voterPartNo} voters... / బూత్ ${state.voterPartNo} ఓటర్లు లోడ్ అవుతున్నారు...`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#475569]">Loading voters for Part ${state.voterPartNo}... / బూత్ ${state.voterPartNo} ఓటర్ల జాబితా లోడ్ అవుతోంది...</td></tr>`;
         if (pagBar) pagBar.classList.add('hidden');
         return;
       }
       if (state.voterError) {
-        if (countEl) countEl.textContent = 'Unable to load voter list';
+        if (countEl) countEl.textContent = 'Unable to load voter list / ఓటర్ల జాబితా లోడ్ కాలేదు';
         tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#be123c]">${escapeHtml(state.voterError)}</td></tr>`;
         if (pagBar) pagBar.classList.add('hidden');
         return;
@@ -1731,23 +1732,23 @@
 
       if (countEl) {
         countEl.textContent = q || gFilter !== 'all' || sFilter !== 'all'
-          ? `Showing ${fmt(totalMatched)} matching voters out of ${fmt(allRows.length)} in Part ${state.voterPartNo}`
-          : `Showing ${fmt(allRows.length)} total voters in Part ${state.voterPartNo}`;
+          ? `Showing ${fmt(totalMatched)} of ${fmt(allRows.length)} voters in Part ${state.voterPartNo} (బూత్ ${state.voterPartNo} లో ${fmt(allRows.length)} లో ${fmt(totalMatched)} ఓటర్లు)`
+          : `Showing ${fmt(allRows.length)} total voters in Part ${state.voterPartNo} (బూత్ ${state.voterPartNo} లో మొత్తం ${fmt(allRows.length)} ఓటర్లు)`;
       }
 
       if (!slice.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#64748b]">No voters match your current search or filter criteria.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-[#64748b]">No voters match your current search or filter criteria. / మీ శోధన లేదా ఫిల్టర్‌కు సరిపోలే ఓటర్లు లేరు.</td></tr>`;
       } else {
         tbody.innerHTML = slice.map(r => {
           const [sl, epic, name, relType, relName, houseNo, age, gCode, isDel] = r;
           const gBadge = gCode === 'M'
-            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]">Male</span>'
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]">Male (పు)</span>'
             : gCode === 'F'
-            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff]">Female</span>'
-            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fffbeb] text-[#b45309] border border-[#fde68a]">Other</span>';
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf5ff] text-[#7e22ce] border border-[#e9d5ff]">Female (స్త్రీ)</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fffbeb] text-[#b45309] border border-[#fde68a]">Other (ఇతర)</span>';
           const statusBadge = isDel === 1
-            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff1f2] text-[#be123c] border border-[#fecdd3]">Deleted</span>'
-            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]">Active</span>';
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff1f2] text-[#be123c] border border-[#fecdd3]">Deleted (తొలగింపు)</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]">Active (క్రియాశీల)</span>';
           const relDisplay = relName ? `${relType ? `<span class="text-[#64748b]">${escapeHtml(relType)}:</span> ` : ''}${escapeHtml(relName)}` : '—';
           return `<tr class="hover:bg-[#f8fafc] transition ${isDel === 1 ? 'bg-[#fff1f2]/35' : ''}">
             <td class="py-2 px-2.5 text-[#64748b] tabular-nums">${sl}</td>
@@ -1766,7 +1767,7 @@
         pagBar.classList.toggle('hidden', totalMatched === 0);
         if (pageInfoEl) {
           const endIdx = Math.min(start + slice.length, totalMatched);
-          pageInfoEl.textContent = `Rows ${fmt(start + 1)}–${fmt(endIdx)} of ${fmt(totalMatched)} • Page ${state.voterPage} of ${totalPages}`;
+          pageInfoEl.textContent = `Rows ${fmt(start + 1)}–${fmt(endIdx)} of ${fmt(totalMatched)} • Page ${state.voterPage} of ${totalPages} (పేజీ ${state.voterPage} / ${totalPages})`;
         }
         const pf = document.getElementById('btnVoterPageFirst');
         const pp = document.getElementById('btnVoterPagePrev');
@@ -2100,10 +2101,10 @@
             const firstLoad = !window.__lastJsonSig;
             window.__lastJsonSig = sig;
             state.parts = arr.map(rawToPartObj);
-            const updatedAt = (!Array.isArray(payload) && payload.updated_at) ? ` • Synced ${payload.updated_at}` : '';
-            state.sourceName = 'Live Electoral Roll' + updatedAt;
+            const updatedAt = (!Array.isArray(payload) && payload.updated_at) ? ` • Synced (అప్‌డేట్) ${payload.updated_at}` : '';
+            state.sourceName = 'Live Electoral Roll (లైవ్ ఓటర్ల జాబితా)' + updatedAt;
             renderAll(!firstLoad);
-            if (!firstLoad && !silent) showToast('Dashboard updated from MASTER sheet');
+            if (!firstLoad && !silent) showToast('Dashboard updated from MASTER sheet / డాష్‌బోర్డ్ అప్‌డేట్ అయింది');
           }
         } catch (_) {}
       }
