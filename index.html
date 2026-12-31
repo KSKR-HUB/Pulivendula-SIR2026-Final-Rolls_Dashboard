@@ -204,14 +204,14 @@
 
       <div id="kpiCardMale" class="kpi-card p-3.5">
         <div class="text-xs font-semibold text-[#334155] relative z-10">Male Voters (Eligible)</div>
-        <div class="text-[11px] text-[#64748b] relative z-10">పురుష ఓటర్లు</div>
+        <div class="text-[11px] text-[#64748b] relative z-10">పురుష ఓటర్లు (అర్హులు)</div>
         <div id="kpiMale" class="text-xl sm:text-2xl font-bold text-[#1d4ed8] mt-1.5 tabular-nums relative z-10">1,01,169</div>
         <div id="kpiMaleSub" class="text-[11px] text-[#475569] mt-0.5 tabular-nums relative z-10">48.83% share / వాటా</div>
       </div>
 
       <div id="kpiCardFemale" class="kpi-card p-3.5">
         <div class="text-xs font-semibold text-[#334155] relative z-10">Female Voters (Eligible)</div>
-        <div class="text-[11px] text-[#64748b] relative z-10">మహిళా ఓటర్లు</div>
+        <div class="text-[11px] text-[#64748b] relative z-10">మహిళా ఓటర్లు (అర్హులు)</div>
         <div id="kpiFemale" class="text-xl sm:text-2xl font-bold text-[#6d28d9] mt-1.5 tabular-nums relative z-10">1,05,952</div>
         <div id="kpiFemaleSub" class="text-[11px] text-[#6d28d9] font-medium mt-0.5 tabular-nums relative z-10">51.14% • 1,047 F/1k M</div>
       </div>
@@ -833,7 +833,7 @@
       document.getElementById('kpiMale').textContent = fmt(agg.totalMale);
       document.getElementById('kpiMaleSub').textContent = `${pct(agg.totalMale, agg.totalActive)} • ♂ ${fmt(agg.delGen[0])} del (తొలగింపు)`;
       document.getElementById('kpiFemale').textContent = fmt(agg.totalFemale);
-      document.getElementById('kpiFemaleSub').textContent = `${pct(agg.totalFemale, agg.totalActive)} • ${fmt(agg.sexRatio)} F/1k M • ♀ ${fmt(agg.delGen[1])} del`;
+      document.getElementById('kpiFemaleSub').textContent = `${pct(agg.totalFemale, agg.totalActive)} • ${fmt(agg.sexRatio)} F/1k M • ♀ ${fmt(agg.delGen[1])} del (తొలగింపు)`;
       document.getElementById('kpiDeleted').textContent = fmt(agg.totalDel);
       document.getElementById('kpiDeletedSub').textContent = `${pct(agg.totalDel, agg.grossRoll)} of gross (మొత్తంలో) • ♂ ${fmt(agg.delGen[0])} · ♀ ${fmt(agg.delGen[1])}`;
       document.getElementById('kpiParts').textContent = fmt(state.parts.length);
